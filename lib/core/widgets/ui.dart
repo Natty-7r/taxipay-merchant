@@ -4,7 +4,7 @@ import '../theme/app_icons.dart';
 import '../theme/app_theme.dart';
 
 /// Building blocks of the app design: sentence-case section titles, big rounded white cards,
-/// an ink hero card with accent highlights, bento tiles and pill actions.
+/// a royal-blue summary card with gold highlights, bento tiles and pill actions.
 
 bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
@@ -98,7 +98,7 @@ class SoftCard extends StatelessWidget {
   );
 }
 
-/// The ink hero card: a label chip, a big figure and a caption, with footer stats on soft tiles.
+/// The royal-blue summary card: a label chip, a big figure and a caption, with footer stats on soft tiles.
 class HeroCard extends StatelessWidget {
   const HeroCard({
     super.key,
@@ -122,7 +122,12 @@ class HeroCard extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: _isDark(context) ? AppTheme.darkCard : AppTheme.ink,
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: AppTheme.heroGradient,
+        ),
+        boxShadow: [BoxShadow(color: AppTheme.ink.withValues(alpha: 0.10), blurRadius: 16, offset: const Offset(0, 6))],
         borderRadius: BorderRadius.circular(AppTheme.cardRadius + 4),
       ),
       child: Stack(
@@ -154,7 +159,7 @@ class HeroCard extends StatelessWidget {
                           Text(
                             label,
                             style: const TextStyle(
-                              color: Color(0xFFD9DAD6),
+                              color: Color(0xFFE2E8F0),
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                             ),
@@ -201,7 +206,7 @@ class HeroCard extends StatelessWidget {
                 ),
                 if (caption != null) ...[
                   const SizedBox(height: 8),
-                  Text(caption!, style: const TextStyle(color: Color(0xFF9A9EA5), fontSize: 13)),
+                  Text(caption!, style: const TextStyle(color: AppTheme.darkMuted, fontSize: 13)),
                 ],
                 if (footer != null) ...[const SizedBox(height: 18), footer!],
               ],
@@ -253,7 +258,7 @@ class HeroStat extends StatelessWidget {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(color: Color(0xFF9A9EA5), fontSize: 12),
+          style: const TextStyle(color: AppTheme.darkMuted, fontSize: 12),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -380,14 +385,14 @@ class IconTile extends StatelessWidget {
     width: size,
     height: size,
     decoration: BoxDecoration(
-      color: _isDark(context) ? const Color(0xFF26282B) : AppTheme.ink,
+      color: _isDark(context) ? AppTheme.inkSoft : AppTheme.ink,
       borderRadius: BorderRadius.circular(size * 0.36),
     ),
     child: Icon(icon, color: AppTheme.accent, size: size * 0.46),
   );
 }
 
-/// The main action as a wide accent pill with a title, a caption and an ink arrow circle.
+/// The main action as a wide accent pill with a title, a caption and a navy arrow circle.
 class ActionPill extends StatelessWidget {
   const ActionPill({
     super.key,
@@ -560,7 +565,7 @@ class MetricTile extends StatelessWidget {
                 width: 40,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: dark ? const Color(0xFF2A3510) : AppTheme.accentSoft,
+                  color: dark ? const Color(0xFF3A2E00) : AppTheme.accentSoft,
                   shape: BoxShape.circle,
                 ),
                 child: Icon(icon, size: 19, color: dark ? AppTheme.accent : AppTheme.ink),
@@ -607,7 +612,7 @@ class TwoUp extends StatelessWidget {
   );
 }
 
-/// A record in a list card: ink icon tile, title and subtitle, and a trailing widget.
+/// A record in a list card: navy icon tile, title and subtitle, and a trailing widget.
 class EntityRow extends StatelessWidget {
   const EntityRow({super.key, required this.icon, required this.title, this.subtitle, this.trailing, this.onTap});
 

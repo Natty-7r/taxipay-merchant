@@ -12,7 +12,7 @@ class BottomBarItem {
 }
 
 /// A floating pill bar: round icon buttons, the active tab filled with the accent, and the main
-/// action as an ink circle in the middle. Labels are kept for screen readers and the active tab.
+/// action as a navy circle in the middle. Labels are kept for screen readers and the active tab.
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({super.key, required this.currentIndex, required this.onSelect, required this.items, this.center});
 
@@ -29,7 +29,7 @@ class AppBottomBar extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final center = this.center;
     final half = items.length ~/ 2;
-    final idle = dark ? const Color(0xFF26282B) : const Color(0xFFF0F0ED);
+    final idle = dark ? AppTheme.inkSoft : const Color(0xFFEEF3F8);
 
     Widget tab(BottomBarItem item) {
       final active = item.branch == currentIndex;
@@ -77,8 +77,8 @@ class AppBottomBar extends StatelessWidget {
             child: Container(
               width: 56,
               height: 56,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: dark ? Colors.white : AppTheme.ink),
-              child: Icon(c.icon, color: dark ? AppTheme.ink : AppTheme.accent, size: 26),
+              decoration: BoxDecoration(shape: BoxShape.circle, color: dark ? AppTheme.royal : AppTheme.ink),
+              child: Icon(c.icon, color: AppTheme.accent, size: 26),
             ),
           ),
         ),

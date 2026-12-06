@@ -1,38 +1,43 @@
 import 'package:material_ui/material_ui.dart';
 
-/// App look: a soft grey canvas, near-black "ink" cards and text, and one bright accent (lime) for
-/// the main action and key figures. Big rounded cards, pill buttons, flat surfaces (no borders or
-/// shadows). The palette is a placeholder until the brand pass — change [accent] / [ink] here.
-///
-/// [yellow] and [navy] are the Taxi Pay brand colours, kept only for printed material (the QR poster).
+/// Taxi Pay design system (navy + royal blue + taxi gold): soft blue-white canvas, white cards,
+/// navy text and icons, gold for the main action and active states, blue for links and info.
+/// Big rounded cards, pill buttons and a floating nav. All colours live here.
 class AppTheme {
   AppTheme._();
 
   // Brand (taxi-pay/brand/BRAND.md) — QR poster and printed material only.
   static const yellow = Color(0xFFFFC400);
   static const navy = Color(0xFF022347);
-  static const lightYellow = Color(0xFFFFF6CC);
+  static const lightYellow = Color(0xFFFFF3C4);
 
   // App palette.
-  static const accent = Color(0xFFC6F432);
-  static const accentDeep = Color(0xFF9BC80F);
-  static const accentSoft = Color(0xFFEEFBC6);
-  static const ink = Color(0xFF111214);
-  static const inkSoft = Color(0xFF1E2023);
+  static const accent = Color(0xFFFFC400); // taxi gold
+  static const accentDeep = Color(0xFFE5A900);
+  static const accentSoft = Color(0xFFFFF3C4);
+  static const ink = Color(0xFF022347); // midnight blue
+  static const inkSoft = Color(0xFF123454);
+  static const deepNavy = Color(0xFF061B33);
+  static const royal = Color(0xFF1261A0);
+  static const textNavy = Color(0xFF102A43);
+
+  /// Summary (hero) card: royal blue → midnight.
+  static const heroGradient = [royal, ink];
   static const white = Color(0xFFFFFFFF);
 
-  static const canvas = Color(0xFFEFEFEC);
-  static const cardBorder = Color(0xFFE4E4E0);
-  static const darkCanvas = Color(0xFF0A0B0C);
-  static const darkCard = Color(0xFF17181A);
-  static const darkBorder = Color(0xFF26282B);
+  static const canvas = Color(0xFFF7F9FC);
+  static const cardBorder = Color(0xFFE2E8F0);
+  static const darkCanvas = Color(0xFF061B33);
+  static const darkCard = Color(0xFF0D2742);
+  static const darkBorder = Color(0xFF1D405F);
 
   /// Info and links (sparingly).
-  static const blue = Color(0xFF2F6BFF);
-  static const blueSoft = Color(0xFFE5EDFF);
+  static const blue = Color(0xFF1976D2);
+  static const blueSoft = Color(0xFFE3EEFA);
 
-  static const textGray = Color(0xFF6B6F76);
-  static const inactiveIcon = Color(0xFF9A9EA5);
+  static const textGray = Color(0xFF64748B);
+  static const inactiveIcon = Color(0xFF94A3B8);
+  static const darkMuted = Color(0xFFA8B8CC);
 
   // Status colours — reserved for payment and operational states.
   static const success = Color(0xFF16A34A);
@@ -40,7 +45,7 @@ class AppTheme {
   static const error = Color(0xFFDC2626);
 
   // Seat map colours (also used in the legend).
-  static const seatAvailable = Color(0xFFE4E4E0);
+  static const seatAvailable = Color(0xFFDCE6F2);
   static const seatUnpaid = warning;
   static const seatPaid = success;
 
@@ -55,20 +60,20 @@ class AppTheme {
     final dark = brightness == Brightness.dark;
     final surface = dark ? darkCard : white;
     final background = dark ? darkCanvas : canvas;
-    final onSurface = dark ? const Color(0xFFF4F4F2) : ink;
-    final muted = dark ? inactiveIcon : textGray;
+    final onSurface = dark ? const Color(0xFFF8FAFC) : textNavy;
+    final muted = dark ? darkMuted : textGray;
     final outline = dark ? darkBorder : cardBorder;
-    final field = dark ? const Color(0xFF1F2124) : white;
+    final field = dark ? inkSoft : white;
 
     final scheme = ColorScheme(
       brightness: brightness,
       primary: accent,
       onPrimary: ink,
-      primaryContainer: dark ? const Color(0xFF2A3510) : accentSoft,
+      primaryContainer: dark ? const Color(0xFF3A2E00) : accentSoft,
       onPrimaryContainer: dark ? accent : ink,
-      secondary: dark ? onSurface : ink,
-      onSecondary: dark ? ink : white,
-      secondaryContainer: dark ? const Color(0xFF26282B) : const Color(0xFFE4E4E0),
+      secondary: dark ? const Color(0xFF4DA3FF) : royal,
+      onSecondary: white,
+      secondaryContainer: dark ? inkSoft : blueSoft,
       onSecondaryContainer: onSurface,
       tertiary: success,
       onTertiary: white,
@@ -79,9 +84,9 @@ class AppTheme {
       onSurfaceVariant: muted,
       surfaceContainerLowest: surface,
       surfaceContainerLow: surface,
-      surfaceContainer: dark ? const Color(0xFF1C1D20) : const Color(0xFFF6F6F4),
-      surfaceContainerHigh: dark ? const Color(0xFF222427) : const Color(0xFFF0F0ED),
-      surfaceContainerHighest: dark ? const Color(0xFF2A2C30) : const Color(0xFFE8E8E4),
+      surfaceContainer: dark ? const Color(0xFF0F2C4A) : const Color(0xFFF2F6FA),
+      surfaceContainerHigh: dark ? const Color(0xFF113150) : const Color(0xFFEEF3F8),
+      surfaceContainerHighest: dark ? inkSoft : const Color(0xFFE6EDF5),
       outline: outline,
       outlineVariant: outline,
       inverseSurface: dark ? white : ink,
@@ -139,7 +144,7 @@ class AppTheme {
             FilledButton.styleFrom(
               backgroundColor: accent,
               foregroundColor: ink,
-              disabledBackgroundColor: dark ? darkBorder : const Color(0xFFDDDDD8),
+              disabledBackgroundColor: dark ? darkBorder : const Color(0xFFDCE3EC),
               disabledForegroundColor: muted,
               minimumSize: const Size.fromHeight(56),
               padding: const EdgeInsets.symmetric(horizontal: 22),
@@ -237,12 +242,14 @@ class AppTheme {
           (s) => s.contains(WidgetState.selected) ? ink : (dark ? inactiveIcon : white),
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? accent : (dark ? darkBorder : const Color(0xFFDADAD5)),
+          (s) => s.contains(WidgetState.selected) ? accent : (dark ? darkBorder : const Color(0xFFDCE3EC)),
         ),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? (dark ? accent : ink) : Colors.transparent),
+        fillColor: WidgetStateProperty.resolveWith(
+          (s) => s.contains(WidgetState.selected) ? (dark ? accent : ink) : Colors.transparent,
+        ),
         checkColor: WidgetStatePropertyAll(dark ? ink : accent),
         side: BorderSide(color: muted, width: 1.6),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
@@ -262,10 +269,10 @@ class AppTheme {
       ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: dark ? accent : ink,
-        linearTrackColor: dark ? darkBorder : const Color(0xFFDADAD5),
+        linearTrackColor: dark ? darkBorder : const Color(0xFFDCE3EC),
         borderRadius: BorderRadius.circular(4),
       ),
-      dividerTheme: DividerThemeData(color: dark ? darkBorder : const Color(0xFFEDEDEA), space: 1, thickness: 1),
+      dividerTheme: DividerThemeData(color: dark ? darkBorder : const Color(0xFFEDF1F6), space: 1, thickness: 1),
       listTileTheme: ListTileThemeData(
         iconColor: onSurface,
         contentPadding: const EdgeInsets.symmetric(horizontal: 18),
@@ -275,7 +282,7 @@ class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,
         showDragHandle: true,
-        dragHandleColor: dark ? darkBorder : const Color(0xFFD5D5D0),
+        dragHandleColor: dark ? darkBorder : const Color(0xFFCBD5E1),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(32))),
       ),
       dialogTheme: DialogThemeData(
