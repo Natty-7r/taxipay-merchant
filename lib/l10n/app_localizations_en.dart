@@ -896,4 +896,40 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noApprovedRoutes =>
       'No other approved route. Create a route and get it approved first.';
+
+  @override
+  String get routeStart => 'Start';
+
+  @override
+  String get routeEnd => 'End (final stop)';
+
+  @override
+  String get middleStops => 'Stops in between';
+
+  @override
+  String get middleStopsHint =>
+      'In order from the start. Coming back, the taxi passes them in reverse.';
+
+  @override
+  String get routeNameOptional => 'Route name (optional)';
+
+  @override
+  String goingTo(String stop) {
+    return 'Going to $stop';
+  }
+
+  @override
+  String comingBackTo(String stop) {
+    return 'Coming back to $stop';
+  }
+
+  @override
+  String get separateReturnPrice => 'Different price on the way back';
+
+  @override
+  String get separateReturnPriceOff =>
+      'Off: the way back costs the same as the way out.';
+
+  @override
+  String get separateReturnPriceOn => 'On: enter the return prices below.';
 }

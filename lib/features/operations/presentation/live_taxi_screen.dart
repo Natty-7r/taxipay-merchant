@@ -62,12 +62,12 @@ class _LiveTaxiScreenState extends ConsumerState<LiveTaxiScreen> {
     final isDriver = ref.watch(sessionProvider).value?.isDriver ?? false;
     return Scaffold(
       appBar: AppBar(title: Text(live.value?.plateNumber ?? l10n.taxi), actions: [
-        if (!isDriver) ...[
         IconButton(
           tooltip: l10n.shareTaxiQr,
           icon: const Icon(AppIcons.qrCode2),
-          onPressed: () => context.push('/fleet/taxis/${widget.taxiId}/qr'),
+          onPressed: () => context.push('/operate/taxi/${widget.taxiId}/qr'),
         ),
+        if (!isDriver) ...[
         IconButton(
           tooltip: l10n.viewTaxi,
           icon: const Icon(AppIcons.infoOutline),

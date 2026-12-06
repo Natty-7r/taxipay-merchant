@@ -227,6 +227,12 @@ class RouteInfo {
 
   bool get editable => status == 'DRAFT' || status == 'REJECTED';
 
+  /// "Start → End".
+  String get title => stops.length < 2 ? name : '${stops.first} → ${stops.last}';
+
+  /// Every stop in travel order from the start: "A · B · C · D".
+  String get path => stops.join(' · ');
+
   /// Approved (or paused) — price changes need an admin's approval.
   bool get live => status == 'APPROVED' || status == 'INACTIVE';
 

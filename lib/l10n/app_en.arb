@@ -409,5 +409,29 @@
   "noDriverAssigned": "No driver assigned. The driver runs this taxi and can sign in to operate it.",
   "driverRunsTaxi": "Runs this taxi · tap to see the driver",
   "assignToRoute": "Add to route",
-  "noApprovedRoutes": "No other approved route. Create a route and get it approved first."
+  "noApprovedRoutes": "No other approved route. Create a route and get it approved first.",
+  "routeStart": "Start",
+  "routeEnd": "End (final stop)",
+  "middleStops": "Stops in between",
+  "middleStopsHint": "In order from the start. Coming back, the taxi passes them in reverse.",
+  "routeNameOptional": "Route name (optional)",
+  "goingTo": "Going to {stop}",
+  "@goingTo": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "comingBackTo": "Coming back to {stop}",
+  "@comingBackTo": {
+    "placeholders": {
+      "stop": {
+        "type": "String"
+      }
+    }
+  },
+  "separateReturnPrice": "Different price on the way back",
+  "separateReturnPriceOff": "Off: the way back costs the same as the way out.",
+  "separateReturnPriceOn": "On: enter the return prices below."
 }

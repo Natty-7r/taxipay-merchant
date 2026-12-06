@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/network/api_client.dart';
 import '../../../core/providers.dart';
 import '../../../core/utils/json.dart';
+import '../../fleet/data/fleet_models.dart';
 import 'operation_models.dart';
 
 class OperationsApi {
@@ -47,6 +48,10 @@ class OperationsApi {
   /// The owner's taxis, or a driver's assigned ones, with their routes and running operation.
   Future<List<OperableTaxi>> operableTaxis() => _api.get('/api/merchant/operate/taxis',
       map: (d) => [for (final t in d as List) OperableTaxi.fromJson(t as Json)]);
+
+  /// The QR of a taxi I run (drivers too), to share or print.
+  Future<TaxiQr> qr(int taxiId) =>
+      _api.get('/api/merchant/operate/taxis/$taxiId/qr', map: (d) => TaxiQr.fromJson(d as Json));
 
   /// Become the one working this taxi (only one person at a time).
   Future<void> takeOver(int operationId) =>

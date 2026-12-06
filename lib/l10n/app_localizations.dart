@@ -1741,6 +1741,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No other approved route. Create a route and get it approved first.'**
   String get noApprovedRoutes;
+
+  /// No description provided for @routeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get routeStart;
+
+  /// No description provided for @routeEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End (final stop)'**
+  String get routeEnd;
+
+  /// No description provided for @middleStops.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops in between'**
+  String get middleStops;
+
+  /// No description provided for @middleStopsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In order from the start. Coming back, the taxi passes them in reverse.'**
+  String get middleStopsHint;
+
+  /// No description provided for @routeNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Route name (optional)'**
+  String get routeNameOptional;
+
+  /// No description provided for @goingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Going to {stop}'**
+  String goingTo(String stop);
+
+  /// No description provided for @comingBackTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming back to {stop}'**
+  String comingBackTo(String stop);
+
+  /// No description provided for @separateReturnPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Different price on the way back'**
+  String get separateReturnPrice;
+
+  /// No description provided for @separateReturnPriceOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: the way back costs the same as the way out.'**
+  String get separateReturnPriceOff;
+
+  /// No description provided for @separateReturnPriceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On: enter the return prices below.'**
+  String get separateReturnPriceOn;
 }
 
 class _AppLocalizationsDelegate

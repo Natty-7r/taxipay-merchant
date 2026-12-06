@@ -883,4 +883,38 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get noApprovedRoutes => 'ሌላ የጸደቀ መስመር የለም። መጀመሪያ መስመር ፈጥረው ያስጸድቁ።';
+
+  @override
+  String get routeStart => 'መነሻ';
+
+  @override
+  String get routeEnd => 'መድረሻ (የመጨረሻ ፌርማታ)';
+
+  @override
+  String get middleStops => 'መካከል ያሉ ፌርማታዎች';
+
+  @override
+  String get middleStopsHint => 'ከመነሻው ጀምሮ በቅደም ተከተል። ሲመለስ ታክሲው በተቃራኒው ያልፋቸዋል።';
+
+  @override
+  String get routeNameOptional => 'የመስመር ስም (አማራጭ)';
+
+  @override
+  String goingTo(String stop) {
+    return 'ወደ $stop';
+  }
+
+  @override
+  String comingBackTo(String stop) {
+    return 'ወደ $stop ሲመለስ';
+  }
+
+  @override
+  String get separateReturnPrice => 'በመመለሻ የተለየ ዋጋ';
+
+  @override
+  String get separateReturnPriceOff => 'ጠፍቷል፦ መመለሻው ከመሄጃው ጋር እኩል ዋጋ ነው።';
+
+  @override
+  String get separateReturnPriceOn => 'በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።';
 }

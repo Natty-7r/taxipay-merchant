@@ -109,8 +109,8 @@ class _RoutesTab extends ConsumerWidget {
                   for (final r in routes)
                     EntityRow(
                       icon: AppIcons.altRoute,
-                      title: r.name,
-                      subtitle: r.stops.join(' → '),
+                      title: r.title,
+                      subtitle: r.path,
                       trailing: StatusChip(r.status),
                       onTap: () => context.push('/fleet/routes/${r.id}'),
                     ),

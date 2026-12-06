@@ -273,5 +273,15 @@
   "noDriverAssigned": "ሹፌር አልተመደበም። ሹፌሩ ይህን ታክሲ ያሰራል፣ ገብቶም ሊያንቀሳቅሰው ይችላል።",
   "driverRunsTaxi": "ይህን ታክሲ ያሰራል · ሹፌሩን ለማየት ይንኩ",
   "assignToRoute": "ወደ መስመር ጨምር",
-  "noApprovedRoutes": "ሌላ የጸደቀ መስመር የለም። መጀመሪያ መስመር ፈጥረው ያስጸድቁ።"
+  "noApprovedRoutes": "ሌላ የጸደቀ መስመር የለም። መጀመሪያ መስመር ፈጥረው ያስጸድቁ።",
+  "routeStart": "መነሻ",
+  "routeEnd": "መድረሻ (የመጨረሻ ፌርማታ)",
+  "middleStops": "መካከል ያሉ ፌርማታዎች",
+  "middleStopsHint": "ከመነሻው ጀምሮ በቅደም ተከተል። ሲመለስ ታክሲው በተቃራኒው ያልፋቸዋል።",
+  "routeNameOptional": "የመስመር ስም (አማራጭ)",
+  "goingTo": "ወደ {stop}",
+  "comingBackTo": "ወደ {stop} ሲመለስ",
+  "separateReturnPrice": "በመመለሻ የተለየ ዋጋ",
+  "separateReturnPriceOff": "ጠፍቷል፦ መመለሻው ከመሄጃው ጋር እኩል ዋጋ ነው።",
+  "separateReturnPriceOn": "በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።"
 }

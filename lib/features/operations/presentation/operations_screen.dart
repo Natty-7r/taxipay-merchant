@@ -120,6 +120,11 @@ class _DriverTaxiRow extends StatelessWidget {
         onTap: () => context.push('/operate/taxi/${taxi.taxiId}'),
       );
     }
+    final share = IconButton(
+      tooltip: l10n.shareTaxiQr,
+      icon: const Icon(AppIcons.qrCode2),
+      onPressed: () => context.push('/operate/taxi/${taxi.taxiId}/qr'),
+    );
     return EntityRow(
       icon: AppIcons.localTaxi,
       title: taxi.title,
@@ -128,13 +133,15 @@ class _DriverTaxiRow extends StatelessWidget {
           : taxi.routes.isEmpty
               ? l10n.noRoutesForTaxi
               : taxi.routes.map((r) => r.name).join(', '),
-      trailing: taxi.startable
-          ? FilledButton(
-              style: FilledButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 16)),
-              onPressed: () => context.push('/operate/start?taxi=${taxi.taxiId}'),
-              child: Text(l10n.start),
-            )
-          : null,
+      trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+        if (taxi.operational) share,
+        if (taxi.startable)
+          FilledButton(
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 16)),
+            onPressed: () => context.push('/operate/start?taxi=${taxi.taxiId}'),
+            child: Text(l10n.start),
+          ),
+      ]),
     );
   }
 }

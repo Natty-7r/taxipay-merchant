@@ -175,8 +175,8 @@ class TaxiDetailScreen extends ConsumerWidget {
           for (final r in candidates)
             ListTile(
               leading: const Icon(AppIcons.altRoute),
-              title: Text(r.name),
-              subtitle: Text(r.stops.join(' → '), maxLines: 1, overflow: TextOverflow.ellipsis),
+              title: Text(r.title),
+              subtitle: Text(r.path, maxLines: 1, overflow: TextOverflow.ellipsis),
               onTap: () => Navigator.pop(sheet, r),
             ),
         ]),
@@ -218,8 +218,8 @@ class _TaxiRoutes extends ConsumerWidget {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(AppIcons.altRoute),
-                  title: Text(r.name),
-                  subtitle: Text(r.stops.join(' → '), maxLines: 1, overflow: TextOverflow.ellipsis),
+                  title: Text(r.title),
+                  subtitle: Text(r.path, maxLines: 1, overflow: TextOverflow.ellipsis),
                   trailing: Row(mainAxisSize: MainAxisSize.min, children: [StatusChip(r.status), const Icon(AppIcons.chevronRight)]),
                   onTap: () => context.push('/fleet/routes/${r.id}'),
                 ),

@@ -77,7 +77,14 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(path: '/operate', builder: (_, _) => const OperationsScreen(), routes: [
               GoRoute(path: 'start', builder: (_, s) => StartOperationScreen(taxiId: int.tryParse(s.uri.queryParameters['taxi'] ?? ''))),
-              GoRoute(path: 'taxi/:id', builder: (_, s) => LiveTaxiScreen(taxiId: int.parse(s.pathParameters['id']!))),
+              GoRoute(
+                path: 'taxi/:id',
+                builder: (_, s) => LiveTaxiScreen(taxiId: int.parse(s.pathParameters['id']!)),
+                routes: [
+                  // The taxi's QR poster, reachable by drivers too.
+                  GoRoute(path: 'qr', builder: (_, s) => QrPosterScreen(taxiId: int.parse(s.pathParameters['id']!))),
+                ],
+              ),
             ]),
           ]),
           StatefulShellBranch(routes: [

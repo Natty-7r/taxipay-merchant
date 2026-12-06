@@ -15,6 +15,9 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/session_controller.dart';
+import '../../operations/data/operation_models.dart';
+import '../../operations/data/operations_api.dart';
+import '../../operations/presentation/operations_screen.dart';
 import '../data/fleet_models.dart';
 import 'fleet_providers.dart';
 
@@ -23,6 +26,10 @@ enum PosterFormat { image, pdf }
 /// A printable poster for a taxi: Taxi Pay logo, the QR code (drawn on the phone from its
 /// value), the plate and side number, the taxi's routes and how to pay. Shared or saved as
 /// a PNG image or an A5 PDF.
+/// A taxi's QR through the operate endpoints, so drivers can share it too.
+final operateQrProvider =
+    FutureProvider.autoDispose.family<TaxiQr, int>((ref, taxiId) => ref.watch(operationsApiProvider).qr(taxiId));
+
 class QrPosterScreen extends ConsumerStatefulWidget {
   const QrPosterScreen({super.key, required this.taxiId});
 
@@ -94,16 +101,27 @@ class _QrPosterScreenState extends ConsumerState<QrPosterScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final qr = ref.watch(taxiQrProvider(widget.taxiId));
-    final taxi = ref.watch(taxiProvider(widget.taxiId));
-    final routes = ref.watch(taxiRoutesProvider(widget.taxiId));
-    final merchant = ref.watch(sessionProvider).value?.businessName;
+    final session = ref.watch(sessionProvider).value;
+    final merchant = session?.businessName;
+    // Drivers can't open the fleet; they get the taxi and its routes from what they run.
+    final isDriver = session?.isDriver ?? false;
+    final qrProvider = isDriver ? operateQrProvider(widget.taxiId) : taxiQrProvider(widget.taxiId);
+    final qr = ref.watch(qrProvider);
+    final List<List<String>> routeStops = isDriver
+        ? [
+            for (final t in ref.watch(operableTaxisProvider).value ?? const <OperableTaxi>[])
+              if (t.taxiId == widget.taxiId) for (final r in t.routes) r.stops,
+          ]
+        : [
+            for (final r in ref.watch(taxiRoutesProvider(widget.taxiId)).value ?? const <RouteInfo>[])
+              if (r.status == 'APPROVED') r.stops,
+          ];
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.qrPoster)),
       body: AsyncBody(
         value: qr,
-        onRefresh: () => ref.refresh(taxiQrProvider(widget.taxiId).future),
+        onRefresh: () => ref.refresh(qrProvider.future),
         builder: (q) => ListView(padding: pagePadding, children: [
           Text(l10n.qrPosterHint, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 16),
@@ -120,9 +138,9 @@ class _QrPosterScreenState extends ConsumerState<QrPosterScreen> {
                     key: _poster,
                     child: QrPoster(
                       qr: q,
-                      routes: routes.value ?? const [],
+                      routeStops: routeStops,
                       merchantName: merchant,
-                      sideNumber: q.sideNumber ?? taxi.value?.sideNumber,
+                      sideNumber: q.sideNumber,
                     ),
                   ),
                 ),
@@ -170,10 +188,11 @@ class _QrPosterScreenState extends ConsumerState<QrPosterScreen> {
 /// The poster itself, laid out at a fixed 360 × 520 logical size so the exported file is
 /// identical on every phone.
 class QrPoster extends StatelessWidget {
-  const QrPoster({super.key, required this.qr, required this.routes, this.merchantName, this.sideNumber});
+  const QrPoster({super.key, required this.qr, required this.routeStops, this.merchantName, this.sideNumber});
 
   final TaxiQr qr;
-  final List<RouteInfo> routes;
+  /// The stops of each approved route, start to end.
+  final List<List<String>> routeStops;
   final String? merchantName;
   final String? sideNumber;
 
@@ -183,7 +202,7 @@ class QrPoster extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final live = routes.where((r) => r.status == 'APPROVED').toList();
+    final live = routeStops.where((s) => s.length >= 2).toList();
 
     // Always light, whatever the app theme: this is for paper.
     return Theme(
@@ -264,7 +283,7 @@ class QrPoster extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(color: AppTheme.lightYellow, borderRadius: BorderRadius.circular(8)),
                       child: Text(
-                        r.stops.join('  →  '),
+                        r.join('  →  '),
                         textAlign: TextAlign.center,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,

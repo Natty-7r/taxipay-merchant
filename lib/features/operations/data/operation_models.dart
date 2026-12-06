@@ -87,18 +87,22 @@ class Operation {
 
 /// A route a taxi can start on; FORWARD runs [origin] → [destination].
 class RouteChoice {
-  RouteChoice({required this.id, required this.name, this.origin, this.destination});
+  RouteChoice({required this.id, required this.name, this.origin, this.destination, this.stops = const []});
 
   final int id;
   final String name;
   final String? origin;
   final String? destination;
 
+  /// Every stop, start to end.
+  final List<String> stops;
+
   factory RouteChoice.fromJson(Json j) => RouteChoice(
         id: (j['id'] as num).toInt(),
         name: j['name'] as String,
         origin: j['origin'] as String?,
         destination: j['destination'] as String?,
+        stops: [for (final s in (j['stops'] as List?) ?? const []) s as String],
       );
 }
 
