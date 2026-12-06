@@ -34,12 +34,13 @@ class OperationsScreen extends ConsumerWidget {
         value: ref.watch(activeOperationsProvider),
         onRefresh: () => ref.refresh(activeOperationsProvider.future),
         builder: (ops) => ListView(padding: pagePadding, children: [
-          FilledButton.icon(
-            onPressed: () async {
+          ActionPill(
+            title: l10n.startOperation,
+            subtitle: l10n.startOperationHint,
+            icon: AppIcons.playArrowRounded,
+            onTap: () async {
               if (await ensureSetup(context, ref, forOperating: true) && context.mounted) context.push('/operate/start');
             },
-            icon: const Icon(AppIcons.playArrowRounded),
-            label: Text(l10n.startOperation),
           ),
           SectionLabel(l10n.onTheRoad),
           if (ops.isEmpty)

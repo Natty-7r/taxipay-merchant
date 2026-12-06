@@ -42,14 +42,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             child: Form(
               key: _form,
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const Center(child: BrandLogo(size: 168)),
-                const SizedBox(height: 12),
-                Text(l10n.appTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-                const SizedBox(height: 28),
+                Row(children: [
+                  const BrandLogo(size: 48),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l10n.appTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                ]),
+                const SizedBox(height: 40),
+                Text(l10n.loginHeadline, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 48, height: 1.02)),
+                const SizedBox(height: 14),
+                Text(l10n.loginSubtitle,
+                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                const SizedBox(height: 32),
                 TextFormField(
                   key: const Key('login.identifier'),
                   controller: _identifier,
@@ -58,7 +70,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   autofillHints: const [AutofillHints.username],
                   validator: (v) => requiredValidator(context, v),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 TextFormField(
                   key: const Key('login.password'),
                   controller: _password,

@@ -1801,6 +1801,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On: enter the return prices below.'**
   String get separateReturnPriceOn;
+
+  /// No description provided for @loginHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan.\nPay.\nRide.'**
+  String get loginHeadline;
+
+  /// No description provided for @loginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners and drivers sign in here.'**
+  String get loginSubtitle;
+
+  /// No description provided for @startOperationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a taxi and a route'**
+  String get startOperationHint;
 }
 
 class _AppLocalizationsDelegate

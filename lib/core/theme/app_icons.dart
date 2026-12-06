@@ -9,6 +9,7 @@ abstract final class AppIcons {
   static const IconData altRoute = LucideIcons.route;
   static const IconData arrowBack = LucideIcons.arrowLeft;
   static const IconData arrowForward = LucideIcons.arrowRight;
+  static const IconData arrowOutward = LucideIcons.arrowUpRight;
   static const IconData badge = LucideIcons.idCard;
   static const IconData badgeOutlined = LucideIcons.idCard;
   static const IconData block = LucideIcons.ban;

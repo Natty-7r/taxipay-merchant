@@ -917,4 +917,13 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get separateReturnPriceOn => 'በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።';
+
+  @override
+  String get loginHeadline => 'ስካን።\nክፈል።\nተሳፈር።';
+
+  @override
+  String get loginSubtitle => 'ባለቤቶች እና ሹፌሮች እዚህ ይግቡ።';
+
+  @override
+  String get startOperationHint => 'ታክሲ እና መስመር ይምረጡ';
 }

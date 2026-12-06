@@ -30,11 +30,11 @@ void showLiveBanner(BuildContext context, LiveEvent event) {
   messenger
     ..hideCurrentMaterialBanner()
     ..showMaterialBanner(MaterialBanner(
-      backgroundColor: AppTheme.navy,
+      backgroundColor: AppTheme.ink,
       surfaceTintColor: Colors.transparent,
       leading: const CircleAvatar(
-        backgroundColor: AppTheme.yellow,
-        foregroundColor: AppTheme.navy,
+        backgroundColor: AppTheme.accent,
+        foregroundColor: AppTheme.ink,
         child: Icon(AppIcons.notificationsNone, size: 20),
       ),
       content: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -49,7 +49,7 @@ void showLiveBanner(BuildContext context, LiveEvent event) {
               messenger.hideCurrentMaterialBanner();
               openLink(context, event.link!);
             },
-            child: Text(l10n.open, style: const TextStyle(color: AppTheme.yellow, fontWeight: FontWeight.w800)),
+            child: Text(l10n.open, style: const TextStyle(color: AppTheme.accent, fontWeight: FontWeight.w800)),
           ),
         IconButton(
           onPressed: messenger.hideCurrentMaterialBanner,

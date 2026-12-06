@@ -932,4 +932,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get separateReturnPriceOn => 'On: enter the return prices below.';
+
+  @override
+  String get loginHeadline => 'Scan.\nPay.\nRide.';
+
+  @override
+  String get loginSubtitle => 'Owners and drivers sign in here.';
+
+  @override
+  String get startOperationHint => 'Pick a taxi and a route';
 }

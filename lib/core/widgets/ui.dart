@@ -3,14 +3,20 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/app_icons.dart';
 import '../theme/app_theme.dart';
 
-/// Building blocks of the Taxi Pay app design: uppercase section labels over white,
-/// rounded list cards, a navy hero card and a round icon button.
+/// Building blocks of the app design: sentence-case section titles, big rounded white cards,
+/// an ink hero card with accent highlights, bento tiles and pill actions.
 
 bool _isDark(BuildContext context) => Theme.of(context).brightness == Brightness.dark;
 
-/// "RECENT ACTIVITY" — small, bold, spaced capitals above a card.
+/// "Recent activity" — a bold section title above a card, with an optional pill action.
 class SectionLabel extends StatelessWidget {
-  const SectionLabel(this.text, {super.key, this.action, this.onAction, this.padding = const EdgeInsets.fromLTRB(2, 24, 2, 10)});
+  const SectionLabel(
+    this.text, {
+    super.key,
+    this.action,
+    this.onAction,
+    this.padding = const EdgeInsets.fromLTRB(4, 26, 2, 12),
+  });
 
   final String text;
   final String? action;
@@ -18,32 +24,41 @@ class SectionLabel extends StatelessWidget {
   final EdgeInsets padding;
 
   @override
-  Widget build(BuildContext context) => Padding(
-        padding: padding,
-        child: Row(children: [
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: padding,
+      child: Row(
+        children: [
           Expanded(
             child: Text(
-              text.toUpperCase(),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w800,
-                letterSpacing: 1.1,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
+              text,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: -0.4, color: scheme.onSurface),
             ),
           ),
           if (action != null)
-            GestureDetector(
-              onTap: onAction,
-              child: Text(action!,
-                  style: TextStyle(
-                      fontSize: 13, fontWeight: FontWeight.w700, color: _isDark(context) ? AppTheme.yellow : AppTheme.darkYellow)),
+            Material(
+              color: scheme.surface,
+              shape: const StadiumBorder(),
+              child: InkWell(
+                customBorder: const StadiumBorder(),
+                onTap: onAction,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+                  child: Text(
+                    action!,
+                    style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: scheme.onSurface),
+                  ),
+                ),
+              ),
             ),
-        ]),
-      );
+        ],
+      ),
+    );
+  }
 }
 
-/// A white rounded card holding rows separated by hairlines.
+/// A white rounded card holding rows separated by soft hairlines.
 class ListCard extends StatelessWidget {
   const ListCard({super.key, required this.children});
 
@@ -53,32 +68,47 @@ class ListCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final rows = <Widget>[];
     for (var i = 0; i < children.length; i++) {
-      if (i > 0) rows.add(const Divider(height: 1));
+      if (i > 0) rows.add(const Divider(height: 1, indent: 18, endIndent: 18));
       rows.add(children[i]);
     }
-    return Card(clipBehavior: Clip.antiAlias, child: Column(children: rows));
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(children: rows),
+    );
   }
 }
 
 /// A card with padding — the default container for content.
 class SoftCard extends StatelessWidget {
-  const SoftCard({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.onTap});
+  const SoftCard({super.key, required this.child, this.padding = const EdgeInsets.all(18), this.onTap, this.color});
 
   final Widget child;
   final EdgeInsets padding;
   final VoidCallback? onTap;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
-      );
+    color: color,
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(padding: padding, child: child),
+    ),
+  );
 }
 
-/// The navy hero card: a label with an icon, a big figure and a caption, with a soft taxi
-/// silhouette in the corner.
+/// The ink hero card: a label chip, a big figure and a caption, with footer stats on soft tiles.
 class HeroCard extends StatelessWidget {
-  const HeroCard({super.key, required this.label, required this.value, this.unit, this.caption, this.icon = AppIcons.paymentsOutlined, this.footer});
+  const HeroCard({
+    super.key,
+    required this.label,
+    required this.value,
+    this.unit,
+    this.caption,
+    this.icon = AppIcons.paymentsOutlined,
+    this.footer,
+  });
 
   final String label;
   final String value;
@@ -92,64 +122,116 @@ class HeroCard extends StatelessWidget {
     return Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: AppTheme.heroGradient,
-        ),
-        boxShadow: [BoxShadow(color: AppTheme.navy.withValues(alpha: 0.10), blurRadius: 12, offset: const Offset(0, 4))],
+        color: _isDark(context) ? AppTheme.darkCard : AppTheme.ink,
+        borderRadius: BorderRadius.circular(AppTheme.cardRadius + 4),
       ),
-      child: Stack(children: [
-        Positioned(
-          right: -40,
-          top: -50,
-          child: Container(
-            width: 170,
-            height: 170,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.05)),
-          ),
-        ),
-        Positioned(
-          right: 14,
-          bottom: 6,
-          child: Icon(AppIcons.localTaxi, size: 88, color: Colors.white.withValues(alpha: 0.06)),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Icon(icon, size: 16, color: AppTheme.inactiveIcon),
-              const SizedBox(width: 8),
-              Text(label, style: const TextStyle(color: AppTheme.inactiveIcon, fontSize: 13, fontWeight: FontWeight.w600)),
-            ]),
-            const SizedBox(height: 10),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Row(crossAxisAlignment: CrossAxisAlignment.baseline, textBaseline: TextBaseline.alphabetic, children: [
-                Text(value,
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1, height: 1.1)),
-                if (unit != null) ...[
-                  const SizedBox(width: 6),
-                  Text(unit!, style: const TextStyle(color: Color(0xFFCBD5E1), fontSize: 16, fontWeight: FontWeight.w600)),
+      child: Stack(
+        children: [
+          // A faint road grid, like the map card of the design.
+          Positioned.fill(child: CustomPaint(painter: _GridPainter())),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 20, 22, 22),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(8, 5, 12, 5),
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.08),
+                        borderRadius: BorderRadius.circular(30),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 8,
+                            height: 8,
+                            decoration: const BoxDecoration(color: AppTheme.accent, shape: BoxShape.circle),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            label,
+                            style: const TextStyle(
+                              color: Color(0xFFD9DAD6),
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Spacer(),
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: const BoxDecoration(color: AppTheme.accent, shape: BoxShape.circle),
+                      child: Icon(icon, size: 18, color: AppTheme.ink),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 18),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        value,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 46,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: -2,
+                          height: 1.0,
+                        ),
+                      ),
+                      if (unit != null) ...[
+                        const SizedBox(width: 8),
+                        Text(
+                          unit!,
+                          style: const TextStyle(color: AppTheme.accent, fontSize: 16, fontWeight: FontWeight.w700),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+                if (caption != null) ...[
+                  const SizedBox(height: 8),
+                  Text(caption!, style: const TextStyle(color: Color(0xFF9A9EA5), fontSize: 13)),
                 ],
-              ]),
+                if (footer != null) ...[const SizedBox(height: 18), footer!],
+              ],
             ),
-            if (caption != null) ...[
-              const SizedBox(height: 6),
-              Text(caption!, style: const TextStyle(color: AppTheme.inactiveIcon, fontSize: 13)),
-            ],
-            if (footer != null) ...[const SizedBox(height: 16), footer!],
-          ]),
-        ),
-      ]),
+          ),
+        ],
+      ),
     );
   }
 }
 
-/// A small figure on the hero card ("12 passengers").
+class _GridPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = Colors.white.withValues(alpha: 0.035)
+      ..strokeWidth = 1;
+    for (double x = 24; x < size.width; x += 34) {
+      canvas.drawLine(Offset(x, 0), Offset(x - 40, size.height), p);
+    }
+    for (double y = 18; y < size.height; y += 30) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y + 12), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+/// A small figure on the hero card ("12 passengers"), on a soft tile.
 class HeroStat extends StatelessWidget {
   const HeroStat({super.key, required this.value, required this.label});
 
@@ -157,13 +239,30 @@ class HeroStat extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(value, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
-        Text(label, style: const TextStyle(color: AppTheme.inactiveIcon, fontSize: 12), maxLines: 1, overflow: TextOverflow.ellipsis),
-      ]);
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.symmetric(horizontal: 4),
+    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(20)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          value,
+          style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -0.5),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          style: const TextStyle(color: Color(0xFF9A9EA5), fontSize: 12),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ],
+    ),
+  );
 }
 
-/// Initials in a yellow ring.
+/// Initials on an accent circle.
 class InitialsAvatar extends StatelessWidget {
   const InitialsAvatar(this.name, {super.key, this.size = 48});
 
@@ -178,25 +277,19 @@ class InitialsAvatar extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final dark = _isDark(context);
-    // Dark: yellow with a navy ring. Light: a soft sky tint with navy initials — no yellow-on-navy.
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: dark ? AppTheme.yellow : AppTheme.blueSoft,
-        border: Border.all(color: dark ? AppTheme.navyLight : AppTheme.blueLine, width: 2),
-      ),
-      child: Text(initialsOf(name),
-          style: TextStyle(color: dark ? AppTheme.navy : AppTheme.blue, fontWeight: FontWeight.w800, fontSize: size * 0.34)),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    alignment: Alignment.center,
+    decoration: const BoxDecoration(shape: BoxShape.circle, color: AppTheme.accent),
+    child: Text(
+      initialsOf(name),
+      style: TextStyle(color: AppTheme.ink, fontWeight: FontWeight.w700, fontSize: size * 0.34, letterSpacing: -0.3),
+    ),
+  );
 }
 
-/// A round outlined icon button with an optional badge (the bell).
+/// A round flat icon button with an optional badge (the bell).
 class CircleIconButton extends StatelessWidget {
   const CircleIconButton({super.key, required this.icon, required this.onPressed, this.badge = 0, this.tooltip});
 
@@ -212,13 +305,13 @@ class CircleIconButton extends StatelessWidget {
       message: tooltip ?? '',
       child: Material(
         color: scheme.surface,
-        shape: CircleBorder(side: BorderSide(color: scheme.outline)),
+        shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onPressed,
           child: SizedBox(
-            width: 46,
-            height: 46,
+            width: 48,
+            height: 48,
             child: Center(
               child: Badge(
                 isLabelVisible: badge > 0,
@@ -234,9 +327,15 @@ class CircleIconButton extends StatelessWidget {
   }
 }
 
-/// "Hello, Selam" with initials and a bell.
+/// A large two-line greeting ("Hello, / Selam") with a caption, a trailing action and the avatar.
 class GreetingHeader extends StatelessWidget {
-  const GreetingHeader({super.key, required this.name, required this.title, required this.subtitle, required this.trailing});
+  const GreetingHeader({
+    super.key,
+    required this.name,
+    required this.title,
+    required this.subtitle,
+    required this.trailing,
+  });
 
   final String name;
   final String title;
@@ -244,23 +343,32 @@ class GreetingHeader extends StatelessWidget {
   final Widget trailing;
 
   @override
-  Widget build(BuildContext context) => Row(children: [
-        InitialsAvatar(name),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 22, letterSpacing: -0.3)),
-            Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium),
-          ]),
-        ),
-        trailing,
-      ]);
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [InitialsAvatar(name, size: 44), const Spacer(), trailing]),
+        const SizedBox(height: 18),
+        Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.displaySmall),
+        if (subtitle.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text(
+            subtitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: text.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
-/// A navy rounded square with a yellow icon (like the wallet tile).
+/// An ink rounded square with an accent icon.
 class IconTile extends StatelessWidget {
   const IconTile(this.icon, {super.key, this.size = 46});
 
@@ -269,14 +377,79 @@ class IconTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: size,
-        height: size,
-        decoration: BoxDecoration(
-          color: _isDark(context) ? AppTheme.navyLight : AppTheme.navy,
-          borderRadius: BorderRadius.circular(12),
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: _isDark(context) ? const Color(0xFF26282B) : AppTheme.ink,
+      borderRadius: BorderRadius.circular(size * 0.36),
+    ),
+    child: Icon(icon, color: AppTheme.accent, size: size * 0.46),
+  );
+}
+
+/// The main action as a wide accent pill with a title, a caption and an ink arrow circle.
+class ActionPill extends StatelessWidget {
+  const ActionPill({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.onTap,
+    this.icon = AppIcons.arrowForward,
+  });
+
+  final String title;
+  final String? subtitle;
+  final VoidCallback onTap;
+  final IconData icon;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppTheme.accent,
+    borderRadius: BorderRadius.circular(40),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(40),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 12, 10, 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.3,
+                    ),
+                  ),
+                  if (subtitle != null)
+                    Text(
+                      subtitle!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: AppTheme.ink.withValues(alpha: 0.6), fontSize: 12.5),
+                    ),
+                ],
+              ),
+            ),
+            Container(
+              width: 48,
+              height: 48,
+              decoration: const BoxDecoration(color: AppTheme.ink, shape: BoxShape.circle),
+              child: Icon(icon, color: Colors.white, size: 20),
+            ),
+          ],
         ),
-        child: Icon(icon, color: AppTheme.yellow, size: size * 0.5),
-      );
+      ),
+    ),
+  );
 }
 
 /// A row in an activity list: a status dot, a title and time, an amount and a caption.
@@ -306,40 +479,62 @@ class ActivityRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        child: Row(children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: dotColor ?? (highlight ? AppTheme.yellow : const Color(0xFFCBD5E1)),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+        child: Row(
+          children: [
+            Container(
+              width: 10,
+              height: 10,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: dotColor ?? (highlight ? AppTheme.accentDeep : Theme.of(context).colorScheme.outline),
+              ),
             ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              const SizedBox(height: 2),
-              Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: muted, fontSize: 12.5)),
-            ]),
-          ),
-          if (amount != null || caption != null)
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              if (amount != null) Text(amount!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              if (caption != null) ...[
-                const SizedBox(height: 2),
-                Text(caption!, style: TextStyle(color: muted, fontSize: 12)),
-              ],
-            ]),
-          if (onTap != null && amount == null) Icon(AppIcons.chevronRight, color: muted),
-        ]),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: muted, fontSize: 12.5),
+                  ),
+                ],
+              ),
+            ),
+            if (amount != null || caption != null)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (amount != null)
+                    Text(
+                      amount!,
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: -0.3),
+                    ),
+                  if (caption != null) ...[
+                    const SizedBox(height: 2),
+                    Text(caption!, style: TextStyle(color: muted, fontSize: 12)),
+                  ],
+                ],
+              ),
+            if (onTap != null && amount == null) Icon(AppIcons.chevronRight, color: muted),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// A compact figure tile: icon, value, label. Height follows its content (no overflow).
+/// A bento tile: icon circle and arrow on top, a big figure and a label. Height follows content.
 class MetricTile extends StatelessWidget {
   const MetricTile({super.key, required this.icon, required this.value, required this.label, this.onTap});
 
@@ -349,31 +544,49 @@ class MetricTile extends StatelessWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => SoftCard(
-        onTap: onTap,
-        padding: const EdgeInsets.all(14),
-        child: Row(children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              color: _isDark(context) ? const Color(0xFF3A2E00) : AppTheme.lightYellow,
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, size: 20, color: _isDark(context) ? AppTheme.yellow : AppTheme.navy),
+  Widget build(BuildContext context) {
+    final dark = _isDark(context);
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    return SoftCard(
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: dark ? const Color(0xFF2A3510) : AppTheme.accentSoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 19, color: dark ? AppTheme.accent : AppTheme.ink),
+              ),
+              const Spacer(),
+              if (onTap != null) Icon(AppIcons.arrowOutward, size: 18, color: muted),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-              Text(label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
-            ]),
+          const SizedBox(height: 18),
+          Text(
+            value,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w600, letterSpacing: -1, height: 1.0),
           ),
-        ]),
-      );
+          const SizedBox(height: 4),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(fontSize: 12.5, color: muted),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Two widgets side by side with a gap — for metric tiles.
@@ -384,14 +597,17 @@ class TwoUp extends StatelessWidget {
   final Widget right;
 
   @override
-  Widget build(BuildContext context) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: left),
-        const SizedBox(width: 12),
-        Expanded(child: right),
-      ]);
+  Widget build(BuildContext context) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Expanded(child: left),
+      const SizedBox(width: 12),
+      Expanded(child: right),
+    ],
+  );
 }
 
-/// A record in a list card: navy icon tile, title and subtitle, and a trailing widget.
+/// A record in a list card: ink icon tile, title and subtitle, and a trailing widget.
 class EntityRow extends StatelessWidget {
   const EntityRow({super.key, required this.icon, required this.title, this.subtitle, this.trailing, this.onTap});
 
@@ -403,36 +619,56 @@ class EntityRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-          child: Row(children: [
-            IconTile(icon, size: 42),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      child: Row(
+        children: [
+          IconTile(icon, size: 44),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 2),
-                  Text(subtitle!,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                  Text(
+                    subtitle!,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 12.5, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
                 ],
-              ]),
+              ],
             ),
-            if (trailing != null) ...[const SizedBox(width: 8), trailing!],
-          ]),
-        ),
-      );
+          ),
+          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+        ],
+      ),
+    ),
+  );
 }
 
 /// Page padding used by every list screen.
-const pagePadding = EdgeInsets.fromLTRB(20, 8, 20, 32);
+const pagePadding = EdgeInsets.fromLTRB(16, 8, 16, 32);
 
 /// An error as a card: red-tinted, with an icon, the message, the support reference and a retry button.
 class ErrorCard extends StatelessWidget {
-  const ErrorCard({super.key, required this.title, required this.message, this.reference, this.icon, this.onRetry, this.retryLabel});
+  const ErrorCard({
+    super.key,
+    required this.title,
+    required this.message,
+    this.reference,
+    this.icon,
+    this.onRetry,
+    this.retryLabel,
+  });
 
   final String title;
   final String message;
@@ -452,38 +688,54 @@ class ErrorCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.cardRadius),
         border: Border.all(color: dark ? const Color(0xFF5B1F24) : const Color(0xFFFECACA)),
       ),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 40,
-          height: 40,
-          decoration: BoxDecoration(
-            color: AppTheme.error.withValues(alpha: dark ? 0.25 : 0.12),
-            borderRadius: BorderRadius.circular(12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppTheme.error.withValues(alpha: dark ? 0.25 : 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon ?? AppIcons.errorOutline, color: AppTheme.error, size: 20),
           ),
-          child: Icon(icon ?? AppIcons.errorOutline, color: AppTheme.error, size: 20),
-        ),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15, color: dark ? const Color(0xFFFCA5A5) : const Color(0xFF991B1B))),
-            const SizedBox(height: 4),
-            Text(message, style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 13.5)),
-            if (reference != null) ...[
-              const SizedBox(height: 6),
-              SelectableText(reference!, style: TextStyle(color: muted, fontSize: 12)),
-            ],
-            if (onRetry != null) ...[
-              const SizedBox(height: 12),
-              OutlinedButton.icon(
-                onPressed: onRetry,
-                icon: const Icon(AppIcons.rotateCw, size: 16),
-                label: Text(retryLabel ?? 'Retry'),
-                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 38), padding: const EdgeInsets.symmetric(horizontal: 14)),
-              ),
-            ],
-          ]),
-        ),
-      ]),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: dark ? const Color(0xFFFCA5A5) : const Color(0xFF991B1B),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(message, style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontSize: 13.5)),
+                if (reference != null) ...[
+                  const SizedBox(height: 6),
+                  SelectableText(reference!, style: TextStyle(color: muted, fontSize: 12)),
+                ],
+                if (onRetry != null) ...[
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: onRetry,
+                    icon: const Icon(AppIcons.rotateCw, size: 16),
+                    label: Text(retryLabel ?? 'Retry'),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 38),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -283,5 +283,8 @@
   "comingBackTo": "ወደ {stop} ሲመለስ",
   "separateReturnPrice": "በመመለሻ የተለየ ዋጋ",
   "separateReturnPriceOff": "ጠፍቷል፦ መመለሻው ከመሄጃው ጋር እኩል ዋጋ ነው።",
-  "separateReturnPriceOn": "በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።"
+  "separateReturnPriceOn": "በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።",
+  "loginHeadline": "ስካን።\nክፈል።\nተሳፈር።",
+  "loginSubtitle": "ባለቤቶች እና ሹፌሮች እዚህ ይግቡ።",
+  "startOperationHint": "ታክሲ እና መስመር ይምረጡ"
 }

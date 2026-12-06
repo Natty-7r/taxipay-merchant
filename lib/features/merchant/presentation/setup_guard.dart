@@ -52,7 +52,7 @@ class SetupReminders extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(l10n.finishSetup, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+        Text(l10n.finishSetup, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18, letterSpacing: -0.4)),
         const SizedBox(height: 2),
         Text(l10n.finishSetupHint, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
         const SizedBox(height: 10),
@@ -80,7 +80,7 @@ class _StepCard extends StatelessWidget {
         Container(
           width: 42,
           height: 42,
-          decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.12), shape: BoxShape.circle),
           child: Icon(step.icon, color: color),
         ),
         const SizedBox(width: 14),

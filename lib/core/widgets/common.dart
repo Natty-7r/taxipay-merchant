@@ -165,8 +165,8 @@ class StatCard extends StatelessWidget {
           if (icon != null)
             Container(
               padding: const EdgeInsets.all(6),
-              decoration: BoxDecoration(color: AppTheme.lightYellow, borderRadius: BorderRadius.circular(8)),
-              child: Icon(icon, size: 18, color: AppTheme.navy),
+              decoration: BoxDecoration(color: AppTheme.accentSoft, shape: BoxShape.circle),
+              child: Icon(icon, size: 18, color: AppTheme.ink),
             ),
           const SizedBox(height: 6),
           Text(value, style: text.headlineSmall?.copyWith(fontWeight: FontWeight.bold)),

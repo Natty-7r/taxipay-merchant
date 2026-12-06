@@ -44,7 +44,7 @@ class DashboardScreen extends ConsumerWidget {
         child: AsyncBody(
           value: ref.watch(dashboardProvider),
           onRefresh: refresh,
-          builder: (d) => ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 24), children: [
+          builder: (d) => ListView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 24), children: [
             GreetingHeader(
               name: fullName,
               title: l10n.hello(firstName),
@@ -58,6 +58,14 @@ class DashboardScreen extends ConsumerWidget {
             ),
             const SetupReminders(),
             const SizedBox(height: 22),
+            ActionPill(
+              title: l10n.startOperation,
+              subtitle: l10n.startOperationHint,
+              onTap: () async {
+                if (await ensureSetup(context, ref, forOperating: true) && context.mounted) context.push('/operate/start');
+              },
+            ),
+            const SizedBox(height: 12),
             HeroCard(
               label: l10n.totalCollected,
               value: amount(d.revenue),
@@ -91,9 +99,7 @@ class DashboardScreen extends ConsumerWidget {
               MetricTile(icon: AppIcons.altRoute, value: '${d.approvedRoutes}', label: l10n.approvedRoutes, onTap: () => context.go('/fleet')),
               MetricTile(icon: AppIcons.groupsOutlined, value: '${d.passengers}', label: l10n.passengers, onTap: () => context.go('/payments')),
             ),
-            SectionLabel(l10n.onTheRoad, action: l10n.start, onAction: () async {
-              if (await ensureSetup(context, ref, forOperating: true) && context.mounted) context.push('/operate/start');
-            }),
+            SectionLabel(l10n.onTheRoad),
             switch (operations) {
               AsyncData(:final value) when value.isEmpty => SoftCard(
                   child: Row(children: [

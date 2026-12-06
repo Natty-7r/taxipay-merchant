@@ -241,14 +241,14 @@ class _TaxiQrCard extends ConsumerWidget {
           child: Column(children: [
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
               child: QrImageView(
                 data: value.value,
                 size: 180,
                 padding: EdgeInsets.zero,
                 errorCorrectionLevel: QrErrorCorrectLevel.H,
-                eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppTheme.navy),
-                dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: AppTheme.navy),
+                eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppTheme.ink),
+                dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: AppTheme.ink),
                 embeddedImage: const AssetImage('assets/brand/mark.png'),
                 embeddedImageStyle: const QrEmbeddedImageStyle(size: Size(36, 36)),
               ),

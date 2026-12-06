@@ -157,13 +157,13 @@ class _Notice extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.only(top: 8),
     padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(color: AppTheme.lightYellow, borderRadius: BorderRadius.circular(AppTheme.radius)),
+    decoration: BoxDecoration(color: AppTheme.accentSoft, borderRadius: BorderRadius.circular(AppTheme.radius)),
     child: Row(
       children: [
-        Icon(icon, size: 18, color: AppTheme.navy),
+        Icon(icon, size: 18, color: AppTheme.ink),
         const SizedBox(width: 10),
         Expanded(
-          child: Text(text, style: const TextStyle(color: AppTheme.navy)),
+          child: Text(text, style: const TextStyle(color: AppTheme.ink)),
         ),
       ],
     ),

@@ -179,7 +179,6 @@ class MoreScreen extends ConsumerWidget {
             secondary: const Icon(AppIcons.localOfferOutlined),
             title: Text(l10n.offers),
             value: me.marketingOptIn,
-            activeTrackColor: AppTheme.yellow,
             onChanged: (v) async {
               final ok = await runAction(context,
                   () => ref.read(authApiProvider).updateMe(fullName: me.fullName, email: me.email, marketingOptIn: v));

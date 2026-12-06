@@ -21,8 +21,8 @@ Future<void> ensureNotificationPermission(BuildContext context) async {
     builder: (context) => AlertDialog(
       icon: const CircleAvatar(
         radius: 28,
-        backgroundColor: AppTheme.lightYellow,
-        child: Icon(AppIcons.notificationsNone, color: AppTheme.navy, size: 28),
+        backgroundColor: AppTheme.accentSoft,
+        child: Icon(AppIcons.notificationsNone, color: AppTheme.ink, size: 28),
       ),
       title: Text(l10n.notificationsOffTitle, textAlign: TextAlign.center),
       content: Text(l10n.notificationsOffBody, textAlign: TextAlign.center),

@@ -433,5 +433,8 @@
   },
   "separateReturnPrice": "Different price on the way back",
   "separateReturnPriceOff": "Off: the way back costs the same as the way out.",
-  "separateReturnPriceOn": "On: enter the return prices below."
+  "separateReturnPriceOn": "On: enter the return prices below.",
+  "loginHeadline": "Scan.\nPay.\nRide.",
+  "loginSubtitle": "Owners and drivers sign in here.",
+  "startOperationHint": "Pick a taxi and a route"
 }
