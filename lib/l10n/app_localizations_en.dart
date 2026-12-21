@@ -941,4 +941,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startOperationHint => 'Pick a taxi and a route';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get registerHeadline => 'Start getting paid';
+
+  @override
+  String get stepAccount => 'Account';
+
+  @override
+  String get stepBusiness => 'Business';
+
+  @override
+  String get stepPayout => 'Payout';
+
+  @override
+  String get businessHeadline => 'Tell us about your business';
+
+  @override
+  String get payoutHeadline => 'Where you get paid';
+
+  @override
+  String get payoutQrNote =>
+      'Passengers pay this account straight from any bank or wallet app with the bank QR (EthQR). Use an account in your or your business\'s name.';
+
+  @override
+  String get otherInstitution => 'Other';
+
+  @override
+  String get chooseInstitution => 'Choose your bank or wallet';
+
+  @override
+  String get timelineAccount => 'Account created';
+
+  @override
+  String get timelineBusiness => 'Business details sent';
+
+  @override
+  String get timelineReview => 'Taxi Pay review';
+
+  @override
+  String get timelineReady => 'Ready to operate';
+
+  @override
+  String get haveAccount => 'Already registered? Sign in';
+
+  @override
+  String get splashTagline => 'Scan. Pay. Ride.';
 }

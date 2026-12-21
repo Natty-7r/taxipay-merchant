@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_icons.dart';
+import '../../../core/widgets/brand_shell.dart';
 import '../../../core/widgets/common.dart';
 import 'session_controller.dart';
 
@@ -49,58 +51,67 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.registerTitle)),
-      body: SafeArea(
-        child: Form(
+    return AuthScaffold(
+      onBack: () => context.pop(),
+      title: l10n.registerHeadline,
+      subtitle: l10n.registerIntro,
+      step: StepProgress(current: 1, labels: [l10n.stepAccount, l10n.stepBusiness, l10n.stepPayout]),
+      children: [
+        Form(
           key: _form,
-          child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
-            Text(l10n.registerIntro, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-            const SizedBox(height: 20),
-            TextFormField(
-              controller: _c['fullName'],
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.fullName, prefixIcon: const Icon(AppIcons.person)),
-              validator: (v) => requiredValidator(context, v),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _c['phone'],
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.phone),
-              validator: (v) => requiredValidator(context, v),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _c['email'],
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.emailOptional),
-            ),
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _c['password'],
-              obscureText: _obscure,
-              textInputAction: TextInputAction.done,
-              onFieldSubmitted: (_) => _busy ? null : _submit(),
-              decoration: InputDecoration(
-                labelText: l10n.password,
-                helperText: l10n.passwordHint,
-                prefixIcon: const Icon(AppIcons.lock),
-                suffixIcon: IconButton(
-                  icon: Icon(_obscure ? AppIcons.visibility : AppIcons.visibilityOff),
-                  onPressed: () => setState(() => _obscure = !_obscure),
-                ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l10n.registerTitle, style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: 18),
+              TextFormField(
+                controller: _c['fullName'],
+                textCapitalization: TextCapitalization.words,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(labelText: l10n.fullName, prefixIcon: const Icon(AppIcons.person)),
+                validator: (v) => requiredValidator(context, v),
               ),
-              validator: (v) => (v ?? '').length < 8 ? l10n.passwordHint : null,
-            ),
-            const SizedBox(height: 24),
-            FilledButton(onPressed: _busy ? null : _submit, child: Text(l10n.createAccount)),
-          ]),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _c['phone'],
+                keyboardType: TextInputType.phone,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(labelText: l10n.phone, prefixIcon: const Icon(AppIcons.phone)),
+                validator: (v) => requiredValidator(context, v),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _c['email'],
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(labelText: l10n.emailOptional, prefixIcon: const Icon(AppIcons.mail)),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _c['password'],
+                obscureText: _obscure,
+                textInputAction: TextInputAction.done,
+                onFieldSubmitted: (_) => _busy ? null : _submit(),
+                decoration: InputDecoration(
+                  labelText: l10n.password,
+                  helperText: l10n.passwordHint,
+                  prefixIcon: const Icon(AppIcons.lock),
+                  suffixIcon: IconButton(
+                    icon: Icon(_obscure ? AppIcons.visibility : AppIcons.visibilityOff),
+                    onPressed: () => setState(() => _obscure = !_obscure),
+                  ),
+                ),
+                validator: (v) => (v ?? '').length < 8 ? l10n.passwordHint : null,
+              ),
+              const SizedBox(height: 24),
+              FilledButton(onPressed: _busy ? null : _submit, child: Text(l10n.createAccount)),
+            ],
+          ),
         ),
-      ),
+        const Spacer(),
+        const SizedBox(height: 20),
+        TextButton(onPressed: () => context.pop(), child: Text(l10n.haveAccount)),
+      ],
     );
   }
 }

@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/brand_shell.dart';
 import '../../../core/widgets/common.dart';
 import 'session_controller.dart';
-import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_icons.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -38,35 +38,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-            child: Form(
-              key: _form,
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Row(children: [
-                  const BrandLogo(size: 48),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(l10n.appTitle,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                ]),
-                const SizedBox(height: 40),
-                Text(l10n.loginHeadline, style: Theme.of(context).textTheme.displaySmall?.copyWith(fontSize: 48, height: 1.02)),
-                const SizedBox(height: 14),
-                Text(l10n.loginSubtitle,
-                    style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-                const SizedBox(height: 32),
+    return AuthScaffold(
+      eyebrow: l10n.welcomeBack,
+      title: l10n.loginHeadline.replaceAll('\n', ' '),
+      subtitle: l10n.loginSubtitle,
+      children: [
+        Form(
+          key: _form,
+          child: AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.signIn, style: Theme.of(context).textTheme.headlineSmall),
+                const SizedBox(height: 18),
                 TextFormField(
                   key: const Key('login.identifier'),
                   controller: _identifier,
                   decoration: InputDecoration(labelText: l10n.phoneOrEmail, prefixIcon: const Icon(AppIcons.person)),
                   keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
                   autofillHints: const [AutofillHints.username],
                   validator: (v) => requiredValidator(context, v),
                 ),
@@ -93,15 +83,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   onPressed: _busy ? null : _submit,
                   child: _busy
                       ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(l10n.signIn),
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [Text(l10n.signIn), const SizedBox(width: 8), const Icon(AppIcons.arrowForward, size: 18)],
+                        ),
                 ),
-                const SizedBox(height: 12),
-                TextButton(onPressed: () => context.push('/register'), child: Text(l10n.noAccount)),
-              ]),
+              ],
             ),
           ),
         ),
-      ),
+        const Spacer(),
+        const SizedBox(height: 28),
+        OutlinedButton(onPressed: () => context.push('/register'), child: Text(l10n.noAccount)),
+      ],
     );
   }
 }

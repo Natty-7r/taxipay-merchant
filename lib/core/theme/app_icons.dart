@@ -85,4 +85,9 @@ abstract final class AppIcons {
   static const IconData building = LucideIcons.building2;
   static const IconData user = LucideIcons.user;
   static const IconData check = LucideIcons.check;
+  static const IconData phone = LucideIcons.phone;
+  static const IconData mail = LucideIcons.mail;
+  static const IconData creditCard = LucideIcons.creditCard;
+  static const IconData circleCheck = LucideIcons.circleCheck;
+  static const IconData circle = LucideIcons.circle;
 }

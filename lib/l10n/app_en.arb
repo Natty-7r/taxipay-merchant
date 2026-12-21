@@ -436,5 +436,21 @@
   "separateReturnPriceOn": "On: enter the return prices below.",
   "loginHeadline": "Scan.\nPay.\nRide.",
   "loginSubtitle": "Owners and drivers sign in here.",
-  "startOperationHint": "Pick a taxi and a route"
+  "startOperationHint": "Pick a taxi and a route",
+  "welcomeBack": "Welcome back",
+  "registerHeadline": "Start getting paid",
+  "stepAccount": "Account",
+  "stepBusiness": "Business",
+  "stepPayout": "Payout",
+  "businessHeadline": "Tell us about your business",
+  "payoutHeadline": "Where you get paid",
+  "payoutQrNote": "Passengers pay this account straight from any bank or wallet app with the bank QR (EthQR). Use an account in your or your business's name.",
+  "otherInstitution": "Other",
+  "chooseInstitution": "Choose your bank or wallet",
+  "timelineAccount": "Account created",
+  "timelineBusiness": "Business details sent",
+  "timelineReview": "Taxi Pay review",
+  "timelineReady": "Ready to operate",
+  "haveAccount": "Already registered? Sign in",
+  "splashTagline": "Scan. Pay. Ride."
 }

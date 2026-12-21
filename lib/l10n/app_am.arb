@@ -286,5 +286,21 @@
   "separateReturnPriceOn": "በርቷል፦ የመመለሻ ዋጋዎችን ከታች ያስገቡ።",
   "loginHeadline": "ስካን።\nክፈል።\nተሳፈር።",
   "loginSubtitle": "ባለቤቶች እና ሹፌሮች እዚህ ይግቡ።",
-  "startOperationHint": "ታክሲ እና መስመር ይምረጡ"
+  "startOperationHint": "ታክሲ እና መስመር ይምረጡ",
+  "welcomeBack": "እንኳን ደህና መጡ",
+  "registerHeadline": "ክፍያ መቀበል ይጀምሩ",
+  "stepAccount": "መለያ",
+  "stepBusiness": "ንግድ",
+  "stepPayout": "ክፍያ መቀበያ",
+  "businessHeadline": "ስለ ንግድዎ ይንገሩን",
+  "payoutHeadline": "ገንዘብዎ የሚገባበት",
+  "payoutQrNote": "ተሳፋሪዎች በባንክ QR (EthQR) በማንኛውም የባንክ ወይም የዋሌት መተግበሪያ በቀጥታ ወደዚህ አካውንት ይከፍላሉ። በእርስዎ ወይም በንግድዎ ስም ያለ አካውንት ይጠቀሙ።",
+  "otherInstitution": "ሌላ",
+  "chooseInstitution": "ባንክዎን ወይም ዋሌትዎን ይምረጡ",
+  "timelineAccount": "መለያ ተፈጥሯል",
+  "timelineBusiness": "የንግድ መረጃ ተልኳል",
+  "timelineReview": "የታክሲ ፔይ ግምገማ",
+  "timelineReady": "ለስራ ዝግጁ",
+  "haveAccount": "ተመዝግበዋል? ይግቡ",
+  "splashTagline": "ይቃኙ። ይክፈሉ። ይጓዙ።"
 }

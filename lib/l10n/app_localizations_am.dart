@@ -926,4 +926,53 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get startOperationHint => 'ታክሲ እና መስመር ይምረጡ';
+
+  @override
+  String get welcomeBack => 'እንኳን ደህና መጡ';
+
+  @override
+  String get registerHeadline => 'ክፍያ መቀበል ይጀምሩ';
+
+  @override
+  String get stepAccount => 'መለያ';
+
+  @override
+  String get stepBusiness => 'ንግድ';
+
+  @override
+  String get stepPayout => 'ክፍያ መቀበያ';
+
+  @override
+  String get businessHeadline => 'ስለ ንግድዎ ይንገሩን';
+
+  @override
+  String get payoutHeadline => 'ገንዘብዎ የሚገባበት';
+
+  @override
+  String get payoutQrNote =>
+      'ተሳፋሪዎች በባንክ QR (EthQR) በማንኛውም የባንክ ወይም የዋሌት መተግበሪያ በቀጥታ ወደዚህ አካውንት ይከፍላሉ። በእርስዎ ወይም በንግድዎ ስም ያለ አካውንት ይጠቀሙ።';
+
+  @override
+  String get otherInstitution => 'ሌላ';
+
+  @override
+  String get chooseInstitution => 'ባንክዎን ወይም ዋሌትዎን ይምረጡ';
+
+  @override
+  String get timelineAccount => 'መለያ ተፈጥሯል';
+
+  @override
+  String get timelineBusiness => 'የንግድ መረጃ ተልኳል';
+
+  @override
+  String get timelineReview => 'የታክሲ ፔይ ግምገማ';
+
+  @override
+  String get timelineReady => 'ለስራ ዝግጁ';
+
+  @override
+  String get haveAccount => 'ተመዝግበዋል? ይግቡ';
+
+  @override
+  String get splashTagline => 'ይቃኙ። ይክፈሉ። ይጓዙ።';
 }

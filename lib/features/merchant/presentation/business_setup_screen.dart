@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/brand_shell.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/session_controller.dart';
@@ -100,11 +101,16 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
         .contains(session!.merchant!.status);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.businessDetails)),
-      body: Form(
+    return AuthScaffold(
+      onBack: Navigator.canPop(context) ? () => context.pop() : null,
+      title: l10n.businessHeadline,
+      step: StepProgress(current: 2, labels: [l10n.stepAccount, l10n.stepBusiness, l10n.stepPayout]),
+      children: [
+        Form(
         key: _form,
-        child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(l10n.businessDetails, style: Theme.of(context).textTheme.headlineSmall),
+          const SizedBox(height: 18),
           if (locked) ...[
             SoftCard(child: Row(children: [
               const Icon(AppIcons.lock, color: AppTheme.warning),
@@ -185,7 +191,8 @@ class _BusinessSetupScreenState extends ConsumerState<BusinessSetupScreen> {
             child: Text(session?.merchant?.status == MerchantStatus.pending ? l10n.save : l10n.submitForReview),
           ),
         ]),
-      ),
+        ),
+      ],
     );
   }
 }

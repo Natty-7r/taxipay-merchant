@@ -52,6 +52,6 @@ void main() {
 
   testWidgets('speaks Amharic', (tester) async {
     await pump(tester, locale: const Locale('am'));
-    expect(find.text('ግባ'), findsOneWidget);
+    expect(find.text('ግባ'), findsNWidgets(2)); // heading and button
   });
 }

@@ -1819,6 +1819,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a taxi and a route'**
   String get startOperationHint;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @registerHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Start getting paid'**
+  String get registerHeadline;
+
+  /// No description provided for @stepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stepAccount;
+
+  /// No description provided for @stepBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get stepBusiness;
+
+  /// No description provided for @stepPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout'**
+  String get stepPayout;
+
+  /// No description provided for @businessHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your business'**
+  String get businessHeadline;
+
+  /// No description provided for @payoutHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you get paid'**
+  String get payoutHeadline;
+
+  /// No description provided for @payoutQrNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Passengers pay this account straight from any bank or wallet app with the bank QR (EthQR). Use an account in your or your business\'s name.'**
+  String get payoutQrNote;
+
+  /// No description provided for @otherInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherInstitution;
+
+  /// No description provided for @chooseInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your bank or wallet'**
+  String get chooseInstitution;
+
+  /// No description provided for @timelineAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created'**
+  String get timelineAccount;
+
+  /// No description provided for @timelineBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Business details sent'**
+  String get timelineBusiness;
+
+  /// No description provided for @timelineReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi Pay review'**
+  String get timelineReview;
+
+  /// No description provided for @timelineReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to operate'**
+  String get timelineReady;
+
+  /// No description provided for @haveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already registered? Sign in'**
+  String get haveAccount;
+
+  /// No description provided for @splashTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan. Pay. Ride.'**
+  String get splashTagline;
 }
 
 class _AppLocalizationsDelegate
