@@ -296,12 +296,15 @@ class InitialsAvatar extends StatelessWidget {
 
 /// A round flat icon button with an optional badge (the bell).
 class CircleIconButton extends StatelessWidget {
-  const CircleIconButton({super.key, required this.icon, required this.onPressed, this.badge = 0, this.tooltip});
+  const CircleIconButton({super.key, required this.icon, required this.onPressed, this.badge = 0, this.tooltip, this.onDark = false});
 
   final IconData icon;
   final VoidCallback onPressed;
   final int badge;
   final String? tooltip;
+
+  /// On the navy hero: a see-through circle with a white icon.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
@@ -309,7 +312,7 @@ class CircleIconButton extends StatelessWidget {
     return Tooltip(
       message: tooltip ?? '',
       child: Material(
-        color: scheme.surface,
+        color: onDark ? Colors.white.withValues(alpha: 0.12) : scheme.surface,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -322,12 +325,34 @@ class CircleIconButton extends StatelessWidget {
                 isLabelVisible: badge > 0,
                 backgroundColor: AppTheme.error,
                 label: Text(badge > 99 ? '99+' : '$badge'),
-                child: Icon(icon, size: 22, color: scheme.onSurface),
+                child: Icon(icon, size: 22, color: onDark ? Colors.white : scheme.onSurface),
               ),
             ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The navy band at the top of a main screen, edge to edge under the status bar, rounded at the
+/// bottom. Put it first in a list with no top padding.
+class NavyHero extends StatelessWidget {
+  const NavyHero({super.key, required this.children, this.padding = const EdgeInsets.fromLTRB(20, 12, 20, 24)});
+
+  final List<Widget> children;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Container(
+      padding: padding.copyWith(top: padding.top + top),
+      decoration: BoxDecoration(
+        color: _isDark(context) ? AppTheme.darkCard : AppTheme.ink,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
     );
   }
 }
@@ -340,12 +365,16 @@ class GreetingHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.trailing,
+    this.onDark = false,
   });
 
   final String name;
   final String title;
   final String subtitle;
   final Widget trailing;
+
+  /// On the navy hero: white text.
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
@@ -354,9 +383,20 @@ class GreetingHeader extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(children: [InitialsAvatar(name, size: 44), const Spacer(), trailing]),
-        const SizedBox(height: 18),
-        Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.displaySmall),
-        if (subtitle.isNotEmpty) ...[
+        SizedBox(height: onDark ? 14 : 18),
+        if (onDark && subtitle.isNotEmpty) ...[
+          Text(subtitle, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppTheme.darkMuted, fontSize: 14)),
+          const SizedBox(height: 4),
+        ],
+        Text(
+          title,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: onDark
+              ? text.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 28)
+              : text.displaySmall,
+        ),
+        if (!onDark && subtitle.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
             subtitle,

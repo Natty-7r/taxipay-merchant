@@ -10,7 +10,7 @@ import '../../../core/widgets/ui.dart';
 import '../data/fleet_api.dart';
 import '../data/fleet_models.dart';
 import 'fleet_providers.dart';
-import 'seat_grid.dart';
+import '../../../core/widgets/taxi_seats.dart';
 import '../../../core/theme/app_icons.dart';
 
 class TaxiDetailScreen extends ConsumerWidget {
@@ -77,7 +77,7 @@ class TaxiDetailScreen extends ConsumerWidget {
             ),
           ]),
           const SizedBox(height: 12),
-          SeatGrid(rows: t.seatRows, sideSeats: t.sideSeats, seatBuilder: (code) => SeatBox(code)),
+          TaxiSeatMap(rows: t.seatRows, sideSeats: t.sideSeats),
           const Divider(height: 32),
           Row(children: [
             Expanded(child: Text(l10n.routes, style: Theme.of(context).textTheme.titleMedium)),

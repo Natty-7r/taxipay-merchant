@@ -1915,6 +1915,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan. Pay. Ride.'**
   String get splashTagline;
+
+  /// No description provided for @seatFront.
+  ///
+  /// In en, this message translates to:
+  /// **'FRONT'**
+  String get seatFront;
+
+  /// No description provided for @seatDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Door'**
+  String get seatDoor;
+
+  /// No description provided for @seatDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get seatDriver;
+
+  /// No description provided for @seatOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Seat {seat}'**
+  String seatOf(String seat);
 }
 
 class _AppLocalizationsDelegate

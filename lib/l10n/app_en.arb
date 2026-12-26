@@ -452,5 +452,16 @@
   "timelineReview": "Taxi Pay review",
   "timelineReady": "Ready to operate",
   "haveAccount": "Already registered? Sign in",
-  "splashTagline": "Scan. Pay. Ride."
+  "splashTagline": "Scan. Pay. Ride.",
+  "seatFront": "FRONT",
+  "seatDoor": "Door",
+  "seatDriver": "Driver",
+  "seatOf": "Seat {seat}",
+  "@seatOf": {
+    "placeholders": {
+      "seat": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -22,7 +22,16 @@ class FleetScreen extends ConsumerWidget {
         return Scaffold(
           appBar: AppBar(
             title: Text(l10n.tabFleet),
-            bottom: TabBar(tabs: [Tab(text: l10n.taxis), Tab(text: l10n.drivers), Tab(text: l10n.routes)]),
+            bottom: PreferredSize(
+              preferredSize: const Size.fromHeight(62),
+              child: Container(
+                height: 46,
+                margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(23)),
+                child: TabBar(tabs: [Tab(text: l10n.taxis), Tab(text: l10n.drivers), Tab(text: l10n.routes)]),
+              ),
+            ),
           ),
           floatingActionButton: FloatingActionButton(
             onPressed: () async {

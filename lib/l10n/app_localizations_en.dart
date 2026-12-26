@@ -990,4 +990,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splashTagline => 'Scan. Pay. Ride.';
+
+  @override
+  String get seatFront => 'FRONT';
+
+  @override
+  String get seatDoor => 'Door';
+
+  @override
+  String get seatDriver => 'Driver';
+
+  @override
+  String seatOf(String seat) {
+    return 'Seat $seat';
+  }
 }

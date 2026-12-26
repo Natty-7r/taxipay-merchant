@@ -7,7 +7,7 @@ import '../../../core/utils/json.dart';
 import '../../../core/widgets/common.dart';
 import '../../../core/widgets/ui.dart';
 import 'fleet_providers.dart';
-import 'seat_grid.dart';
+import '../../../core/widgets/taxi_seats.dart';
 
 /// A seat layout being built: seats per front-to-back row, plus an optional side row.
 /// Seat codes are generated: rows A, B, C… numbered left to right; side seats S1, S2…
@@ -139,7 +139,7 @@ class SeatLayoutEditor extends ConsumerWidget {
         const SizedBox(height: 16),
         SoftCard(
           child: Column(children: [
-            SeatGrid(rows: value.rows, sideSeats: value.sideSeats, seatBuilder: (code) => SeatBox(code)),
+            TaxiSeatMap(rows: value.rows, sideSeats: value.sideSeats),
             const SizedBox(height: 4),
             Text(l10n.seatCount(value.capacity), style: TextStyle(color: muted, fontWeight: FontWeight.w600)),
           ]),

@@ -302,5 +302,9 @@
   "timelineReview": "የታክሲ ፔይ ግምገማ",
   "timelineReady": "ለስራ ዝግጁ",
   "haveAccount": "ተመዝግበዋል? ይግቡ",
-  "splashTagline": "ይቃኙ። ይክፈሉ። ይጓዙ።"
+  "splashTagline": "ይቃኙ። ይክፈሉ። ይጓዙ።",
+  "seatFront": "ፊት",
+  "seatDoor": "በር",
+  "seatDriver": "ሹፌር",
+  "seatOf": "ወንበር {seat}"
 }

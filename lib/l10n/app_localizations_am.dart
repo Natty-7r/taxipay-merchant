@@ -975,4 +975,18 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get splashTagline => 'ይቃኙ። ይክፈሉ። ይጓዙ።';
+
+  @override
+  String get seatFront => 'ፊት';
+
+  @override
+  String get seatDoor => 'በር';
+
+  @override
+  String get seatDriver => 'ሹፌር';
+
+  @override
+  String seatOf(String seat) {
+    return 'ወንበር $seat';
+  }
 }

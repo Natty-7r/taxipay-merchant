@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -69,29 +70,37 @@ class _DriverOperate extends ConsumerWidget {
     final session = ref.watch(sessionProvider).value;
     final fullName = session?.me.fullName ?? '';
     return Scaffold(
-      body: SafeArea(
-        bottom: false,
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
         child: AsyncBody(
           value: ref.watch(operableTaxisProvider),
           onRefresh: () => ref.refresh(operableTaxisProvider.future),
-          builder: (taxis) => ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 24), children: [
-            GreetingHeader(
-              name: fullName,
-              title: l10n.hello(fullName.trim().split(RegExp(r'\s+')).first),
-              subtitle: '${l10n.driverRole} · ${session?.businessName ?? ''}',
-              trailing: const SizedBox.shrink(),
+          builder: (taxis) => ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+            NavyHero(children: [
+              GreetingHeader(
+                onDark: true,
+                name: fullName,
+                title: l10n.hello(fullName.trim().split(RegExp(r'\s+')).first),
+                subtitle: '${l10n.driverRole} · ${session?.businessName ?? ''}',
+                trailing: const SizedBox.shrink(),
+              ),
+            ]),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                SectionLabel(l10n.yourTaxis),
+                if (taxis.isEmpty)
+                  SoftCard(
+                    child: Row(children: [
+                      const IconTile(AppIcons.localTaxi),
+                      const SizedBox(width: 14),
+                      Expanded(child: Text(l10n.noAssignedTaxis)),
+                    ]),
+                  )
+                else
+                  ListCard(children: [for (final t in taxis) _DriverTaxiRow(t)]),
+              ]),
             ),
-            SectionLabel(l10n.yourTaxis),
-            if (taxis.isEmpty)
-              SoftCard(
-                child: Row(children: [
-                  const IconTile(AppIcons.localTaxi),
-                  const SizedBox(width: 14),
-                  Expanded(child: Text(l10n.noAssignedTaxis)),
-                ]),
-              )
-            else
-              ListCard(children: [for (final t in taxis) _DriverTaxiRow(t)]),
           ]),
         ),
       ),

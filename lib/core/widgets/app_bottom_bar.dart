@@ -11,8 +11,8 @@ class BottomBarItem {
   final String label;
 }
 
-/// A floating pill bar: round icon buttons, the active tab filled with the accent, and the main
-/// action as a navy circle in the middle. Labels are kept for screen readers and the active tab.
+/// A floating navy bar: the active tab is a gold pill with its label, the others plain icons, and
+/// the main action a raised gold circle in the middle.
 class AppBottomBar extends StatelessWidget {
   const AppBottomBar({super.key, required this.currentIndex, required this.onSelect, required this.items, this.center});
 
@@ -25,15 +25,14 @@ class AppBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final center = this.center;
     final half = items.length ~/ 2;
-    final idle = dark ? AppTheme.inkSoft : const Color(0xFFEEF3F8);
 
     Widget tab(BottomBarItem item) {
       final active = item.branch == currentIndex;
       return Expanded(
+        flex: active ? 2 : 1,
         child: Semantics(
           selected: active,
           button: true,
@@ -48,14 +47,26 @@ class AppBottomBar extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOutCubic,
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(shape: BoxShape.circle, color: active ? AppTheme.accent : idle),
-                  child: Icon(
-                    active ? item.activeIcon : item.icon,
-                    size: 22,
-                    color: active ? AppTheme.ink : scheme.onSurfaceVariant,
+                  height: 44,
+                  padding: EdgeInsets.symmetric(horizontal: active ? 14 : 0),
+                  decoration: BoxDecoration(
+                    color: active ? AppTheme.accent : Colors.transparent,
+                    borderRadius: BorderRadius.circular(22),
                   ),
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(active ? item.activeIcon : item.icon, size: 22, color: active ? AppTheme.ink : AppTheme.darkMuted),
+                    if (active) ...[
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          item.label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: AppTheme.ink, fontSize: 13, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ],
+                  ]),
                 ),
               ),
             ),
@@ -64,22 +75,25 @@ class AppBottomBar extends StatelessWidget {
       );
     }
 
-    Widget middle(BottomBarItem c) => Expanded(
-      child: Semantics(
-        button: true,
-        selected: currentIndex == c.branch,
-        label: c.label,
-        excludeSemantics: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => onSelect(c.branch),
-          child: Center(
-            child: Container(
-              width: 56,
-              height: 56,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: dark ? AppTheme.royal : AppTheme.ink),
-              child: Icon(c.icon, color: AppTheme.accent, size: 26),
+    Widget middle(BottomBarItem c) => Semantics(
+      button: true,
+      selected: currentIndex == c.branch,
+      label: c.label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => onSelect(c.branch),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Container(
+            width: 54,
+            height: 54,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppTheme.accent,
+              boxShadow: [BoxShadow(color: AppTheme.accentDeep.withValues(alpha: 0.45), blurRadius: 14, offset: const Offset(0, 4))],
             ),
+            child: Icon(c.icon, color: AppTheme.ink, size: 26),
           ),
         ),
       ),
@@ -87,18 +101,18 @@ class AppBottomBar extends StatelessWidget {
 
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 4, 16, bottom + 12),
+      padding: EdgeInsets.fromLTRB(14, 4, 14, bottom + 12),
       child: Container(
-        height: 72,
-        padding: const EdgeInsets.symmetric(horizontal: 6),
+        height: 70,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         decoration: BoxDecoration(
-          color: scheme.surface,
-          borderRadius: BorderRadius.circular(40),
+          color: dark ? AppTheme.darkCard : AppTheme.ink,
+          borderRadius: BorderRadius.circular(28),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: dark ? 0.4 : 0.07),
-              blurRadius: 20,
-              offset: const Offset(0, 4),
+              color: (dark ? Colors.black : AppTheme.ink).withValues(alpha: dark ? 0.45 : 0.28),
+              blurRadius: 24,
+              offset: const Offset(0, 10),
             ),
           ],
         ),

@@ -9,7 +9,7 @@ import '../../../core/widgets/ui.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/common.dart';
-import '../../fleet/presentation/seat_grid.dart';
+import '../../../core/widgets/taxi_seats.dart';
 import '../data/operation_models.dart';
 import '../data/operations_api.dart';
 import '../../auth/presentation/session_controller.dart';
@@ -98,28 +98,62 @@ class _LiveTaxiScreenState extends ConsumerState<LiveTaxiScreen> {
                 ),
                 const SizedBox(height: 16),
               ],
-              InkWell(
+              SoftCard(
                 onTap: isDriver ? null : () => context.push('/fleet/routes/${op.route.id}'),
-                child: Row(children: [
-                  Flexible(
-                    child: Text('${op.route.name ?? ''} · ${op.driver.name ?? ''}', style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                  const Icon(AppIcons.chevronRight, size: 20),
+                padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const IconTile(AppIcons.altRoute, size: 42),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(op.route.name ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleMedium),
+                        Text(op.driver.name ?? '', style: Theme.of(context).textTheme.bodySmall),
+                      ]),
+                    ),
+                    if (!isDriver) const Icon(AppIcons.chevronRight, size: 20),
+                  ]),
+                  const SizedBox(height: 14),
+                  Row(children: [
+                    _Figure('${op.completedTrips}', l10n.completedTrips),
+                    _Figure('${op.passengers}', l10n.passengers),
+                    _Figure(money(op.revenue), l10n.totalCollected),
+                  ]),
                 ]),
               ),
-              const SizedBox(height: 4),
-              Text('${l10n.completedTrips}: ${op.completedTrips} · ${l10n.passengers}: ${op.passengers} · ${money(op.revenue)}'),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               if (trip == null)
-                Card(child: Padding(padding: const EdgeInsets.all(16), child: Text(l10n.noTripOpen)))
+                SoftCard(child: Text(l10n.noTripOpen))
               else
-                Card(
-                  child: ListTile(
-                    leading: Icon(trip.boarding ? AppIcons.groups : AppIcons.directionsBus),
-                    title: Text('${l10n.trip} ${trip.tripNumber}: ${trip.from} → ${trip.to}'),
-                    subtitle: Text('${trip.boarding ? l10n.boarding : l10n.onTheRoadStatus} · '
-                        '${trip.passengers} ${l10n.passengers} · ${money(trip.revenue)}'),
-                  ),
+                SoftCard(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                  child: Row(children: [
+                    IconTile(trip.boarding ? AppIcons.groups : AppIcons.directionsBus, size: 42),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('${l10n.trip} ${trip.tripNumber}: ${trip.from} → ${trip.to}',
+                            maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800)),
+                        Text('${trip.passengers} ${l10n.passengers} · ${money(trip.revenue)}', style: Theme.of(context).textTheme.bodySmall),
+                      ]),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: trip.boarding ? AppTheme.accentSoft : AppTheme.success,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        trip.boarding ? l10n.boarding : l10n.onTheRoadStatus,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                          color: trip.boarding ? AppTheme.ink : Colors.white,
+                        ),
+                      ),
+                    ),
+                  ]),
                 ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -131,28 +165,36 @@ class _LiveTaxiScreenState extends ConsumerState<LiveTaxiScreen> {
               const SizedBox(height: 8),
               _Legend(available: t.available, unpaid: t.occupiedUnpaid, paid: t.occupiedPaid),
               const SizedBox(height: 12),
-              SeatGrid(
+              TaxiSeatMap(
                 rows: [for (final row in t.rows) [for (final s in row) s.code]],
                 sideSeats: [for (final s in t.sideSeats) s.code],
-                seatBuilder: (code) {
-                  final seat = t.seats.firstWhere((s) => s.code == code);
-                  return SeatBox(
-                    code,
-                    color: switch (seat.status) {
-                      SeatStatus.occupiedPaid => AppTheme.seatPaid,
-                      SeatStatus.occupiedUnpaid => AppTheme.seatUnpaid,
-                      SeatStatus.available => AppTheme.seatAvailable,
-                    },
-                    caption: seat.destination,
-                    onTap: trip == null || _busy
-                        ? null
-                        : seat.status == SeatStatus.occupiedPaid
-                            // A paid seat is freed only on purpose: that passenger got off.
-                            ? () => _confirmFree(context, trip.id, seat)
-                            : () => _act(() => api.setSeat(trip.id, code, seat.status == SeatStatus.available)),
-                  );
+                stateOf: (code) => switch (t.seats.firstWhere((s) => s.code == code).status) {
+                  SeatStatus.occupiedPaid => SeatLook.paid,
+                  SeatStatus.occupiedUnpaid => SeatLook.unpaid,
+                  SeatStatus.available => SeatLook.free,
                 },
+                semanticsOf: (code) {
+                  final seat = t.seats.firstWhere((s) => s.code == code);
+                  final status = switch (seat.status) {
+                    SeatStatus.occupiedPaid => l10n.seatsPaid,
+                    SeatStatus.occupiedUnpaid => l10n.seatsUnpaid,
+                    SeatStatus.available => l10n.seatsAvailable,
+                  };
+                  return seat.destination == null ? status : '$status · ${seat.destination}';
+                },
+                onTap: trip == null || _busy
+                    ? null
+                    : (code) {
+                        final seat = t.seats.firstWhere((s) => s.code == code);
+                        // A paid seat is freed only on purpose: that passenger got off.
+                        if (seat.status == SeatStatus.occupiedPaid) {
+                          _confirmFree(context, trip.id, seat);
+                        } else {
+                          _act(() => api.setSeat(trip.id, code, seat.status == SeatStatus.available));
+                        }
+                      },
               ),
+              const SizedBox(height: 10),
               if (trip != null) Text(l10n.tapSeatHint, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 20),
               if (trip != null && trip.boarding)
@@ -346,6 +388,25 @@ class _PaymentTile extends StatelessWidget {
   }
 }
 
+/// A figure and its label, in a row of three.
+class _Figure extends StatelessWidget {
+  const _Figure(this.value, this.label);
+
+  final String value, label;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(value, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: -0.4)),
+      ),
+      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
+    ]),
+  );
+}
+
 class _Legend extends StatelessWidget {
   const _Legend({required this.available, required this.unpaid, required this.paid});
 
@@ -354,15 +415,10 @@ class _Legend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    Widget item(Color c, String label, int n) => Row(mainAxisSize: MainAxisSize.min, children: [
-          Container(width: 14, height: 14, decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(3))),
-          const SizedBox(width: 4),
-          Text('$label ($n)', style: Theme.of(context).textTheme.bodySmall),
-        ]);
-    return Wrap(spacing: 12, runSpacing: 4, alignment: WrapAlignment.center, children: [
-      item(AppTheme.seatAvailable, l10n.seatsAvailable, available),
-      item(AppTheme.seatUnpaid, l10n.seatsUnpaid, unpaid),
-      item(AppTheme.seatPaid, l10n.seatsPaid, paid),
+    return SeatLegend([
+      (SeatLook.free, '${l10n.seatsAvailable} ($available)'),
+      (SeatLook.unpaid, '${l10n.seatsUnpaid} ($unpaid)'),
+      (SeatLook.paid, '${l10n.seatsPaid} ($paid)'),
     ]);
   }
 }

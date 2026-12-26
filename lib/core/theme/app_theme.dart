@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Taxi Pay design system (navy + royal blue + taxi gold): soft blue-white canvas, white cards,
@@ -49,8 +50,11 @@ class AppTheme {
   static const seatUnpaid = warning;
   static const seatPaid = success;
 
+  /// The one fabric colour of every passenger seat on the seat map.
+  static const seatFabric = Color(0xFF3E4C63);
+
   static const radius = 18.0;
-  static const cardRadius = 26.0;
+  static const cardRadius = 20.0;
 
   static ThemeData light() => _theme(Brightness.light);
 
@@ -121,24 +125,27 @@ class AppTheme {
       textTheme: text,
       scaffoldBackgroundColor: background,
       splashFactory: InkSparkle.splashFactory,
+      // Every screen opens with a navy band, rounded at the bottom.
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
-        foregroundColor: onSurface,
+        backgroundColor: dark ? darkCard : ink,
+        foregroundColor: white,
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         elevation: 0,
         centerTitle: false,
         titleSpacing: 4,
+        toolbarHeight: 64,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(bottom: Radius.circular(28))),
         titleTextStyle: text.titleLarge?.copyWith(
-          color: onSurface,
-          fontSize: 22,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.6,
+          color: white,
+          fontSize: 21,
+          fontWeight: FontWeight.w800,
+          letterSpacing: -0.5,
         ),
-        iconTheme: IconThemeData(color: onSurface),
-        actionsIconTheme: IconThemeData(color: onSurface),
+        iconTheme: const IconThemeData(color: white),
+        actionsIconTheme: const IconThemeData(color: white),
       ),
-      iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: onSurface)),
       filledButtonTheme: FilledButtonThemeData(
         style:
             FilledButton.styleFrom(
@@ -168,13 +175,13 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: onSurface,
+          foregroundColor: dark ? onSurface : ink,
           backgroundColor: surface,
-          side: BorderSide(color: outline),
+          side: BorderSide(color: dark ? outline : ink, width: 2),
           shape: pill,
-          minimumSize: const Size(0, 48),
+          minimumSize: const Size(0, 50),
           padding: const EdgeInsets.symmetric(horizontal: 18),
-          textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
+          textStyle: text.labelLarge?.copyWith(fontWeight: FontWeight.w800),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
@@ -185,8 +192,8 @@ class AppTheme {
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: ink,
-        foregroundColor: accent,
+        backgroundColor: accent,
+        foregroundColor: ink,
         elevation: 0,
         focusElevation: 0,
         hoverElevation: 0,
@@ -214,15 +221,15 @@ class AppTheme {
         color: surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(cardRadius), side: BorderSide(color: outline)),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: surface,
-        selectedColor: dark ? accent : ink,
-        checkmarkColor: dark ? ink : accent,
+        selectedColor: accent,
+        checkmarkColor: ink,
         labelStyle: text.labelLarge?.copyWith(color: onSurface, fontWeight: FontWeight.w600),
-        secondaryLabelStyle: text.labelLarge?.copyWith(color: dark ? ink : white, fontWeight: FontWeight.w700),
-        side: BorderSide.none,
+        secondaryLabelStyle: text.labelLarge?.copyWith(color: ink, fontWeight: FontWeight.w800),
+        side: BorderSide(color: outline),
         shape: pill,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
       ),
@@ -239,10 +246,10 @@ class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? ink : (dark ? inactiveIcon : white),
+          (s) => s.contains(WidgetState.selected) ? white : (dark ? inactiveIcon : white),
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? accent : (dark ? darkBorder : const Color(0xFFDCE3EC)),
+          (s) => s.contains(WidgetState.selected) ? success : (dark ? darkBorder : const Color(0xFFDCE3EC)),
         ),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
@@ -257,10 +264,11 @@ class AppTheme {
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? onSurface : muted),
       ),
+      // Tabs sit on the navy band: the active one a gold pill.
       tabBarTheme: TabBarThemeData(
-        labelColor: dark ? ink : white,
-        unselectedLabelColor: muted,
-        indicator: BoxDecoration(color: onSurface, borderRadius: BorderRadius.circular(40)),
+        labelColor: ink,
+        unselectedLabelColor: darkMuted,
+        indicator: BoxDecoration(color: accent, borderRadius: BorderRadius.circular(40)),
         indicatorSize: TabBarIndicatorSize.tab,
         dividerColor: Colors.transparent,
         splashBorderRadius: BorderRadius.circular(40),

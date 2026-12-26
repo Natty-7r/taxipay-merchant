@@ -29,10 +29,10 @@ class _PaymentsScreenState extends ConsumerState<PaymentsScreen> {
       appBar: AppBar(
         title: Text(l10n.tabPayments),
         bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(52),
+          preferredSize: const Size.fromHeight(60),
           child: SingleChildScrollView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             child: Row(children: [
               for (final s in [null, 'SUCCESSFUL', 'PENDING', 'FAILED', 'REFUNDED'])
                 Padding(
