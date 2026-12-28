@@ -7,12 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
-import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../core/theme/app_icons.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/taxi_qr_image.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../operations/data/operation_models.dart';
@@ -138,6 +138,7 @@ class _QrPosterScreenState extends ConsumerState<QrPosterScreen> {
                     key: _poster,
                     child: QrPoster(
                       qr: q,
+                      data: ref.watch(taxiQrDataProvider(q.value)),
                       routeStops: routeStops,
                       merchantName: merchant,
                       sideNumber: q.sideNumber,
@@ -188,9 +189,13 @@ class _QrPosterScreenState extends ConsumerState<QrPosterScreen> {
 /// The poster itself, laid out at a fixed 360 × 520 logical size so the exported file is
 /// identical on every phone.
 class QrPoster extends StatelessWidget {
-  const QrPoster({super.key, required this.qr, required this.routeStops, this.merchantName, this.sideNumber});
+  const QrPoster({super.key, required this.qr, required this.data, required this.routeStops, this.merchantName, this.sideNumber});
 
   final TaxiQr qr;
+
+  /// The text inside the QR; [qr]'s value is the code printed under it, for typing.
+  final String data;
+
   /// The stops of each approved route, start to end.
   final List<List<String>> routeStops;
   final String? merchantName;
@@ -255,17 +260,7 @@ class QrPoster extends StatelessWidget {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: AppTheme.yellow, width: 3),
               ),
-              child: QrImageView(
-                data: qr.value,
-                version: QrVersions.auto,
-                size: 196,
-                padding: EdgeInsets.zero,
-                errorCorrectionLevel: QrErrorCorrectLevel.H,
-                eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppTheme.navy),
-                dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: AppTheme.navy),
-                embeddedImage: const AssetImage('assets/brand/mark.png'),
-                embeddedImageStyle: const QrEmbeddedImageStyle(size: Size(40, 40)),
-              ),
+              child: TaxiQrImage(data: data, size: 196, color: AppTheme.navy),
             ),
             const SizedBox(height: 6),
             Text(l10n.qrCodeLabel(qr.value),

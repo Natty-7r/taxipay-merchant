@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/common.dart';
+import '../../../core/widgets/taxi_qr_image.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/ui.dart';
 import '../data/fleet_api.dart';
@@ -242,16 +242,7 @@ class _TaxiQrCard extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
-              child: QrImageView(
-                data: value.value,
-                size: 180,
-                padding: EdgeInsets.zero,
-                errorCorrectionLevel: QrErrorCorrectLevel.H,
-                eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppTheme.ink),
-                dataModuleStyle: const QrDataModuleStyle(dataModuleShape: QrDataModuleShape.square, color: AppTheme.ink),
-                embeddedImage: const AssetImage('assets/brand/mark.png'),
-                embeddedImageStyle: const QrEmbeddedImageStyle(size: Size(36, 36)),
-              ),
+              child: TaxiQrImage(data: ref.watch(taxiQrDataProvider(value.value)), size: 180, color: AppTheme.ink),
             ),
             const SizedBox(height: 8),
             SelectableText(value.value, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
